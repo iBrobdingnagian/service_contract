@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Σύμβαση παροχής υπηρεσιών – φόρμα</title>
+<style>
+  :root { --navy: #1F3864; --line: #c9d1df; --bg: #f5f7fb; --err: #b00020; --ok: #1b6e2e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1d2330; background: var(--bg); }
+  header { background: var(--navy); color: #fff; padding: 14px 24px; }
+  header h1 { margin: 0; font-size: 19px; font-weight: 600; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px 24px 120px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+  fieldset { background: #fff; border: 1px solid var(--line); border-radius: 8px; margin: 0 0 16px; padding: 12px 18px 16px; }
+  legend { font-weight: 600; color: var(--navy); padding: 0 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px 18px; }
+  label { display: block; font-size: 13px; color: #44506a; margin-bottom: 3px; }
+  input, select { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px; font: inherit; background: #fff; }
+  input[type=checkbox] { width: auto; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .pair input::placeholder { color: #9aa4b8; }
+  .f.bad input, .f.bad select { border-color: var(--err); background: #fff5f6; }
+  .f.wide { grid-column: span 2; }
+  @media (max-width: 700px) { .f.wide { grid-column: auto; } }
+  .afm { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+  .afm button { padding: 4px 10px; font-size: 13px; }
+  .f .msg { color: var(--err); font-size: 12px; min-height: 0; }
+  button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--navy); background: #fff; color: var(--navy); cursor: pointer; }
+  button.primary { background: var(--navy); color: #fff; }
+  button:disabled { opacity: .5; cursor: wait; }
+  #result { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 2px solid var(--navy); padding: 12px 24px; max-height: 40vh; overflow: auto; }
+  #result:empty { display: none; }
+  #result .ok { color: var(--ok); font-weight: 600; }
+  #result .err { color: var(--err); }
+  #result .warn { color: #8a5a00; }
+  .hint { font-size: 12px; color: #6b7690; }
+  .f.full { grid-column: 1 / -1; }
+  table.lines { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0; }
+  table.lines th { text-align: left; font-weight: 600; font-size: 12px; color: #44506a; border-bottom: 1px solid var(--line); padding: 4px 6px; }
+  table.lines td { border-bottom: 1px solid #edf0f5; padding: 4px 6px; vertical-align: middle; }
+  table.lines td.num, table.lines th.num { text-align: right; white-space: nowrap; }
+  table.lines input.qty { width: 70px; text-align: right; }
+  table.lines input.price { width: 120px; text-align: right; }
+  table.lines button.x { padding: 2px 8px; border-color: #c9d1df; color: #8a1c2c; }
+  .changed { color: #8a5a00; font-size: 11px; display: block; }
+  #live { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 18px; background: #f2f5fa; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 14px; }
+  #live b { font-variant-numeric: tabular-nums; }
+  #live .row { grid-column: 1 / -1; }
+  #live .err { color: var(--err); } #live .warn { color: #8a5a00; }
+  details.cat > summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+  details.cat table.lines input, details.cat table.lines select { padding: 4px 6px; }
+  #demoBar { display: none; background: #9a3412; color: #fff; padding: 7px 24px; font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+  .note { font-size: 13px; background: #fff8e1; border: 1px solid #f0d98c; border-radius: 6px; padding: 8px 12px; margin-bottom: 16px; }
+  .stored { font-size: 12px; color: #5b6472; margin-top: 10px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div id="demoBar">DEMO · φανταστικά στοιχεία παρόχου και πελάτη. Ό,τι αποθηκεύετε ή δημιουργείτε εδώ πηγαίνει σε προσωρινό φάκελο, όχι στα πραγματικά σας δεδομένα.</div>
+<header>
+  <h1>Σύμβαση παροχής υπηρεσιών πληροφορικής</h1>
+  <p>Μόνο για συνδεδεμένες εταιρείες (ίδιοι εταίροι / όμιλος). Τα στοιχεία μένουν σε αυτόν τον υπολογιστή.</p>
+</header>
+<main>
+  <div class="note">Τα πεδία με δύο κουτιά θέλουν ελληνικό (αριστερά) και αγγλικό (δεξιά) κείμενο. Ό,τι μείνει κενό εμφανίζεται στο σχέδιο ως [●]· το τελικό κείμενο δεν δημιουργείται αν λείπει κάτι.</div>
+  <div class="note" id="tplNote" style="display:none"></div>
+  <div class="bar">
+    <button class="primary" id="newContract">Νέα σύμβαση</button>
+    <button id="saveTpl" title="Κρατά τις υπηρεσίες, το Άρθρο 2, τους όρους, το SLA και τα δεδομένα για τις επόμενες συμβάσεις (όχι τον πελάτη, τον αριθμό ή τις ημερομηνίες)">Αποθήκευση ως πρότυπο</button>
+    <button id="saveProv">Αποθήκευση στοιχείων παρόχου</button>
+    <select id="earlier" style="width:auto"><option value="">Φόρτωση από προηγούμενη σύμβαση…</option></select>
+    <button id="clearClient">Καθαρισμός στοιχείων πελάτη</button>
+  </div>
+  <fieldset>
+    <legend>Κατάλογος υπηρεσιών (αποθηκεύεται)</legend>
+    <details class="cat" id="catBox">
+      <summary>Οι υπηρεσίες που προσφέρετε, με την τιμή τους (<span id="catCount">0</span>)</summary>
+      <p class="hint">Γράψτε το όνομα στα ελληνικά και στα αγγλικά, την κατηγορία του Άρθρου 2, τη μονάδα και την καθαρή τιμή ανά μονάδα (χωρίς ΦΠΑ). Οι αλλαγές εδώ δεν πειράζουν συμβάσεις που έχουν ήδη γίνει.</p>
+      <p class="hint">Δοκιμή παρείσδυσης: κάθε είδος (εξωτερική, εσωτερική, εφαρμογής) είναι δική του γραμμή με δική του τιμή, στην κατηγορία «Αξιολόγηση ασφάλειας». Το Άρθρο 2.2 αναφέρει μόνο τα είδη που έχει η σύμβαση στις γραμμές της.</p>
+      <table class="lines"><thead><tr><th style="width:24%">Όνομα (ελληνικά)</th><th style="width:24%">Όνομα (αγγλικά)</th><th>Κατηγορία</th><th>Μονάδα</th><th>Δοκιμή παρείσδυσης</th><th class="num">Τιμή μονάδας (€)</th><th></th></tr></thead><tbody id="catRows"></tbody></table>
+      <div class="bar"><button id="catAdd">+ Νέα υπηρεσία</button><button class="primary" id="catSave">Αποθήκευση καταλόγου</button><span class="hint" id="catMsg"></span></div>
+    </details>
+  </fieldset>
+  <form id="form" autocomplete="off"></form>
+  <div class="bar">
+    <button class="primary" id="draft">Δημιουργία σχεδίου</button>
+    <button class="primary" id="final">Δημιουργία τελικού</button>
+    <span class="hint" id="where"></span>
+  </div>
+</main>
+<div id="result"></div>
+<script>
+"use strict";
+const TOKEN = "__TOKEN__";
+let FIELDS = [];
+let WHERE = "";
+let CATALOG = [], UNITS = {}, CATS = {}, PENTESTS = {};   // the saved catalog and the allowed units, categories and penetration test types
+let LINES = [];                           // this contract's services: {name:{el,en}, cat, unit, qty, price, list_price}
+let TPL_KEYS = [];                        // the fields a template holds (from the server)
+let LOADED_FROM = "";                     // an earlier contract loaded into the form, if any
+// ΑΦΜ → which fields the VIES answer fills
+const LOOKUP = { prov_afm: ["prov_reg_name", "prov_address"], cli_afm: ["cli_name", "cli_address"] };
+const $ = (s) => document.querySelector(s);
+const api = async (path, data) => {
+  const opt = data === undefined ? { headers: { "X-Token": TOKEN } }
+    : { method: "POST", headers: { "X-Token": TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(data) };
+  const r = await fetch(path, opt);
+  // 400 and 409 carry the reasons to show; any other failure (expired token after a restart, server error) is thrown
+  if (!r.ok && r.status !== 400 && r.status !== 409)
+    throw new Error(r.status === 403 ? "η φόρμα έληξε (ο server ξεκίνησε ξανά)· ανανεώστε τη σελίδα" : `ο server απάντησε με σφάλμα ${r.status}`);
+  return r.json();
+};
+const el = (tag, props = {}, kids = []) => { const e = document.createElement(tag); Object.assign(e, props); for (const k of kids) e.append(k); return e; };
+const GROUPS = { contract: "Σύμβαση", provider: "Πάροχος (αποθηκεύεται)", client: "Πελάτης", fee: "Αμοιβή και πληρωμή",
+  services: "Υπηρεσίες (Άρθρο 2)", terms: "Προθεσμίες και όροι", sla: "Επίπεδα εξυπηρέτησης (Παράρτημα 1)",
+  data: "Προσωπικά δεδομένα (Παράρτημα 3)", internal: "Εσωτερικά (μόνο στο φύλλο έγκρισης)" };
+
+// ---------- catalog editor ----------
+const sel = (opts, val) => { const s = el("select"); for (const [id, label] of Object.entries(opts)) s.append(el("option", { value: id, textContent: label })); s.value = val; return s; };
+// the penetration test type of a row or line: offered only in the Security Assessment category, cleared in any other
+const ptSel = (val) => sel({ "": "–", ...PENTESTS }, val || "");
+function catRow(x = { name: { el: "", en: "" }, cat: "hosting", unit: "month", price: "" }) {
+  const del = el("button", { className: "x", textContent: "✕", title: "Διαγραφή" });
+  const cat = sel(CATS, x.cat), pt = ptSel(x.pentest);
+  const sync = () => { pt.disabled = cat.value !== "security"; if (pt.disabled) pt.value = ""; };
+  cat.onchange = sync; sync();
+  const tr = el("tr", {}, [
+    el("td", {}, [el("input", { value: x.name.el, placeholder: "π.χ. Φιλοξενία εφαρμογών" })]),
+    el("td", {}, [el("input", { value: x.name.en, placeholder: "e.g. Application hosting" })]),
+    el("td", {}, [cat]),
+    el("td", {}, [sel(Object.fromEntries(Object.entries(UNITS).map(([k, u]) => [k, u.label])), x.unit)]),
+    el("td", {}, [pt]),
+    el("td", { className: "num" }, [el("input", { className: "price", value: x.price, placeholder: "0,00" })]),
+    el("td", {}, [del])]);
+  del.onclick = (e) => { e.preventDefault(); tr.remove(); };
+  return tr;
+}
+function catRead() {
+  return [...document.querySelectorAll("#catRows tr")].map((tr) => {
+    // in the order of the row: two names, category, unit, penetration test type, price
+    const [nel, nen, cat, unit, pt, price] = tr.querySelectorAll("input, select");
+    return { name: { el: nel.value, en: nen.value }, cat: cat.value, unit: unit.value, price: price.value, ...(pt.value ? { pentest: pt.value } : {}) };
+  });
+}
+function catShow() {
+  $("#catRows").replaceChildren(...CATALOG.map((x) => catRow(x)));
+  $("#catCount").textContent = CATALOG.length;
+  const pick = $("#pick");
+  if (!pick) return;
+  pick.replaceChildren(el("option", { value: "", textContent: CATALOG.length ? "+ Προσθήκη υπηρεσίας από τον κατάλογο…" : "Ο κατάλογος είναι άδειος· συμπληρώστε τον παραπάνω" }));
+  CATALOG.forEach((x, i) => pick.append(el("option", { value: String(i), textContent: `${x.name.el} · ${CATS[x.cat]}${x.pentest ? ` (δοκιμή παρείσδυσης: ${PENTESTS[x.pentest]})` : ""} · ${x.price} € / ${UNITS[x.unit].label}` })));
+}
+async function catSave(e) {
+  e.preventDefault();
+  let r;
+  try { r = await api("/api/catalog", { items: catRead() }); } catch (e) { r = { ok: false, errors: [e.message] }; }
+  if (!r.ok) { $("#catMsg").replaceChildren(el("span", { style: "color:var(--err)", textContent: (r.errors || ["η αποθήκευση απέτυχε"]).join(" · ") })); return; }
+  CATALOG = r.items; catShow();   // the list as the server saved it
+  $("#catMsg").textContent = `Αποθηκεύτηκαν ${r.saved} υπηρεσίες.`;
+}
+
+// ---------- this contract's services ----------
+function linesShow() {
+  const body = $("#lineRows");
+  body.replaceChildren(...LINES.map((l, i) => {
+    const qty = el("input", { className: "qty", value: l.qty }), price = el("input", { className: "price", value: l.price });
+    qty.oninput = () => { l.qty = qty.value; recalc(); };
+    price.oninput = () => { l.price = price.value; recalc(); };
+    const del = el("button", { className: "x", textContent: "✕", title: "Αφαίρεση" });
+    del.onclick = (e) => { e.preventDefault(); LINES.splice(i, 1); linesShow(); recalc(); };
+    const unit = UNITS[l.unit] ? UNITS[l.unit].label : l.unit;
+    // a Security Assessment line shows its penetration test type and lets it be set (a line of an earlier contract has none)
+    const catCell = el("td", { textContent: CATS[l.cat] || l.cat });
+    if (l.cat === "security") {
+      const pt = ptSel(l.pentest);
+      pt.style.width = "auto";
+      pt.title = "Είδος δοκιμής παρείσδυσης: η 2.2 αναφέρει μόνο τα είδη που έχουν οι γραμμές της σύμβασης";
+      pt.onchange = () => { if (pt.value) l.pentest = pt.value; else delete l.pentest; recalc(); };
+      catCell.append(el("span", { className: "hint", textContent: " · δοκιμή παρείσδυσης: " }), pt);
+    }
+    const tr = el("tr", {}, [el("td", { textContent: `${l.name.el} / ${l.name.en}` }), catCell,
+      el("td", { className: "num" }, [qty, el("span", { className: "hint", textContent: " " + unit })]), el("td", { className: "num" }, [price]),
+      el("td", { className: "num amount", textContent: "–" }), el("td", {}, [del])]);
+    return tr;
+  }));
+  $("#lineTable").style.display = LINES.length ? "" : "none";
+}
+// a price that differs from the catalog is marked; the server compares the amounts in cents
+function changedMark(i, changed) {
+  const price = document.querySelectorAll("#lineRows input.price")[i]; if (!price) return;
+  const td = price.parentNode, old = td.querySelector(".changed"); if (old) old.remove();
+  if (changed && LINES[i] && LINES[i].list_price) td.append(el("span", { className: "changed", textContent: `κατάλογος: ${LINES[i].list_price}` }));
+}
+function servicesWidget() {
+  const pick = el("select", { id: "pick" });
+  pick.onchange = () => {
+    const x = CATALOG[Number(pick.value)]; pick.value = ""; if (!x) return;
+    LINES.push({ name: { ...x.name }, cat: x.cat, unit: x.unit, qty: String(x.unit === "month" ? 12 : 1), price: x.price, list_price: x.price, ...(x.pentest ? { pentest: x.pentest } : {}) });
+    linesShow(); recalc();
+  };
+  const heads = [["Υπηρεσία", ""], ["Κατηγορία", ""], ["Ποσότητα", "num"], ["Τιμή μονάδας (€)", "num"], ["Ποσό (€)", "num"], ["", ""]];
+  const table = el("table", { className: "lines", id: "lineTable" }, [
+    el("thead", {}, [el("tr", {}, heads.map(([t, c]) => el("th", { textContent: t, className: c })))]), el("tbody", { id: "lineRows" })]);
+  return el("div", {}, [pick, table, el("div", { id: "live" })]);
+}
+// the sums come from the server, worked out by the same code that fills the contract
+let recalcSeq = 0, recalcTimer = null;
+function recalc() { clearTimeout(recalcTimer); recalcPending(); recalcTimer = setTimeout(recalcNow, 250); }
+function recalcPending() {
+  recalcSeq++;
+  document.querySelectorAll("#lineRows .amount").forEach((a) => { a.textContent = "…"; });
+  const live = $("#live"); if (live) live.replaceChildren(el("div", { className: "row hint", textContent: "Υπολογισμός…" }));
+}
+async function recalcNow() {
+  const seq = ++recalcSeq, live = $("#live");
+  if (!LINES.length) { live.replaceChildren(el("div", { className: "row hint", textContent: "Επιλέξτε υπηρεσίες: η ετήσια αμοιβή και η κατανομή της 5.2 υπολογίζονται από αυτές." })); return; }
+  let r;
+  try { r = await api("/api/check", { values: values() }); }
+  catch (e) { if (seq === recalcSeq) live.replaceChildren(el("div", { className: "row err", textContent: `Τα ποσά δεν υπολογίστηκαν: ${e.message || "ο server δεν απάντησε"}` })); return; }
+  if (seq !== recalcSeq) return;
+  const amounts = document.querySelectorAll("#lineRows .amount");
+  amounts.forEach((a, i) => { a.textContent = (r.lines && r.lines[i]) || "–"; changedMark(i, r.changed && r.changed[i]); });
+  const kids = [];
+  if (r.net) {
+    const kv = (k, v) => el("div", {}, [document.createTextNode(k + ": "), el("b", { textContent: v === null ? "–" : v + " €" })]);
+    kids.push(kv("Ετήσια αμοιβή (5.1)", r.net), kv("ΦΠΑ", r.vat), kv("Σύνολο με ΦΠΑ", r.total));
+    for (const [id, label] of Object.entries(CATS)) kids.push(kv(label, r.split[id]));
+    if ($("#f_mode").value === "instalments") kids.push(el("div", { className: "row", textContent: `Ισόποσες δόσεις που βγαίνουν ακριβείς στο λεπτό: ${r.allowed_n.join(", ") || "καμία"}` }));
+    if (r.consult_hours && !$("#f_consult_hours").value.trim()) kids.push(el("div", { className: "row hint", textContent: `Ώρες συμβουλευτικής στην 2.3: ${r.consult_hours} (από το Παράρτημα 4)` }));
+    $("#f_consult_hours").placeholder = r.consult_hours ? `${r.consult_hours} (από το Παράρτημα 4)` : "";
+    // what clause 2.2 will say: only the penetration test types that the lines above carry
+    kids.push(el("div", { className: "row hint", textContent: r.pentest ? `Δοκιμή παρείσδυσης στην 2.2: ${r.pentest} (από τα είδη των γραμμών)`
+      : "Δοκιμή παρείσδυσης: η 2.2 δεν την αναφέρει (καμία γραμμή με είδος δοκιμής)" }));
+  }
+  for (const m of r.errors || []) kids.push(el("div", { className: "row err", textContent: m }));
+  for (const m of (r.warnings || []).filter((w) => /κατηγορία|Παράρτημα 4|παρείσδυσης/.test(w))) kids.push(el("div", { className: "row warn", textContent: "Προσοχή: " + m }));
+  live.replaceChildren(...kids);
+}
+
+// ---------- contract template ----------
+// the template's service lines are matched again to today's catalog: the catalog price of a line that is still in it
+// becomes its list price; a line no longer in the catalog keeps its price but counts as "outside the catalog"
+function applyTemplate(t) {
+  const v = { ...t.values }, notes = [];
+  if (Array.isArray(v.services)) {
+    let gone = 0;
+    v.services = v.services.map((l) => {
+      const c = CATALOG.find((x) => x.name.el === l.name.el && x.name.en === l.name.en && x.cat === l.cat && x.unit === l.unit && (x.pentest || "") === (l.pentest || ""));
+      if (!c) gone++;
+      return { ...l, list_price: c ? c.price : "" };
+    });
+    if (gone) notes.push(`${gone} ${gone === 1 ? "υπηρεσία του προτύπου δεν υπάρχει" : "υπηρεσίες του προτύπου δεν υπάρχουν"} πια στον κατάλογο· η τιμή τους κρατήθηκε και σημειώνεται ως εκτός καταλόγου.`);
+  }
+  load(v, Object.keys(v));
+  return notes;
+}
+function localIso(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+// suggested only where the field is empty: today as the signing date, the first of next month as the start, the next free number
+async function suggest() {
+  const now = new Date();
+  if (!$("#f_sign_date").value) $("#f_sign_date").value = localIso(now);
+  if (!$("#f_start_date").value) $("#f_start_date").value = localIso(new Date(now.getFullYear(), now.getMonth() + 1, 1));
+  // the number belongs to the year of the signing date: an answer for a year no longer shown is asked again
+  for (let tries = 0; tries < 3 && !$("#f_contract_no").value.trim(); tries++) {
+    const year = $("#f_sign_date").value.slice(0, 4);
+    if (!/^20\d{2}$/.test(year)) return;
+    let r;
+    try { r = await api(`/api/suggest?year=${year}`); } catch (e) { return; }
+    if ($("#f_sign_date").value.slice(0, 4) !== year) continue;
+    if (!$("#f_contract_no").value.trim()) $("#f_contract_no").value = r.contract_no;
+    return;
+  }
+}
+async function saveTemplate(e) {
+  e.preventDefault();
+  if (LOADED_FROM && !confirm(`Οι τιμές της φόρμας προέρχονται από τη σύμβαση ${LOADED_FROM}. Να γίνουν πρότυπο για όλες τις επόμενες συμβάσεις; (Τα στοιχεία του πελάτη δεν αποθηκεύονται.)`)) return;
+  const all = values(), v = {};
+  for (const k of TPL_KEYS) if (all[k] !== undefined) v[k] = all[k];
+  let r;
+  try { r = await api("/api/template", { values: v }); } catch (err) { r = { ok: false, errors: [err.message] }; }
+  $("#result").replaceChildren(r.ok ? el("div", { className: "ok", textContent: "Το πρότυπο αποθηκεύτηκε. Κάθε νέα σύμβαση ξεκινά από αυτό." })
+    : el("div", { className: "err", textContent: "Το πρότυπο δεν αποθηκεύτηκε: " + (r.errors || []).join(" · ") }));
+  if (r.ok) $("#tplNote").style.display = "none";
+}
+
+function input(f) {
+  const id = "f_" + f.key;
+  if (f.type === "services") return servicesWidget();
+  if (f.type === "select") {
+    const s = el("select", { id });
+    for (const o of f.options) s.append(el("option", { value: o.id, textContent: o.el }));
+    return s;
+  }
+  if (f.type === "bool") return el("input", { id, type: "checkbox" });
+  if (f.type === "pair") {
+    const w = el("div", { className: "pair" });
+    w.append(el("input", { id: id + "_el", placeholder: f.ph ? f.ph.el : "ελληνικά" }), el("input", { id: id + "_en", placeholder: f.ph ? f.ph.en : "English" }));
+    return w;
+  }
+  const box = el("input", { id, type: f.type === "date" ? "date" : f.type === "email" ? "email" : "text", placeholder: f.ph ? f.ph.el : "" });
+  // the signing date is the day the contract is handed over for signature: the picker offers no day that has passed
+  // (set again whenever the field or the page is used: the form may stay open past midnight)
+  if (f.key === "sign_date") { box.min = localIso(new Date()); box.addEventListener("focus", freshMin); }
+  if (!LOOKUP[f.key]) return box;
+  const b = el("button", { textContent: "Από VIES", title: "Επωνυμία και διεύθυνση από το μητρώο ΦΠΑ της ΕΕ (στέλνεται μόνο το ΑΦΜ)" });
+  b.onclick = (e) => { e.preventDefault(); viesFill(f.key, b); };
+  return el("div", { className: "afm" }, [box, b]);
+}
+function freshMin() { const b = $("#f_sign_date"); if (b) b.min = localIso(new Date()); }
+document.addEventListener("visibilitychange", freshMin);
+let lookupSeq = 0;   // raised when the form is reloaded or cleared: a late answer is then ignored
+const normAfm = (s) => String(s || "").replace(/\s/g, "").toUpperCase().replace(/^(EL|GR)/, "");
+async function viesFill(key, b) {
+  const afm = $("#f_" + key).value, box = $("#result"), seq = ++lookupSeq;
+  b.disabled = true;
+  box.replaceChildren(el("div", { textContent: "Αναζήτηση στο VIES…" }));
+  try {
+    const r = await api("/api/lookup?afm=" + encodeURIComponent(afm));
+    if (seq !== lookupSeq || normAfm($("#f_" + key).value) !== normAfm(afm)) {
+      box.replaceChildren(el("div", { className: "warn", textContent: "Το ΑΦΜ άλλαξε όσο γινόταν η αναζήτηση· η απάντηση αγνοήθηκε. Πατήστε ξανά «Από VIES»." }));
+      return;
+    }
+    if (!r.ok) { box.replaceChildren(el("div", { className: "err", textContent: r.msg || "Η αναζήτηση απέτυχε." })); return; }
+    const [nameKey, addrKey] = LOOKUP[key];
+    $("#f_" + key).value = r.afm;
+    $("#f_" + nameKey).value = r.name;
+    $("#f_" + addrKey).value = r.address;
+    box.replaceChildren(el("div", { className: "ok", textContent: `Από VIES: ${r.name || "(χωρίς επωνυμία)"} · ${r.address || "(χωρίς διεύθυνση)"}` }),
+      el("div", { className: "warn", textContent: key === "cli_afm"
+        ? "Ελέγξτε τα στοιχεία. Η επωνυμία γράφεται ίδια και στο αγγλικό κείμενο· ΔΟΥ και ΓΕΜΗ συμπληρώνονται με το χέρι."
+        : "Ελέγξτε τα στοιχεία. ΔΟΥ και ΓΕΜΗ συμπληρώνονται με το χέρι." }));
+  } catch (e) { box.replaceChildren(el("div", { className: "err", textContent: "ο server δεν απάντησε" })); }
+  finally { b.disabled = false; }
+}
+function setVal(f, x) {
+  const id = "f_" + f.key;
+  if (f.type === "services") { LINES = Array.isArray(x) ? x.map((l) => ({ ...l, name: { ...l.name }, qty: String(l.qty), price: String(l.price), list_price: l.list_price ? String(l.list_price) : "" })) : []; linesShow(); return; }
+  if (f.type === "pair") { $("#" + id + "_el").value = (x && x.el) || ""; $("#" + id + "_en").value = (x && x.en) || ""; }
+  else if (f.type === "bool") $("#" + id).checked = x === undefined ? true : !!x;
+  else if (f.type === "date") {
+    // both forms the checks accept: 2026-12-20 and 20.12.2026
+    const m = String(x || "").trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+    $("#" + id).value = m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : /^\d{4}-\d{2}-\d{2}$/.test(x || "") ? x : "";
+  }
+  else $("#" + id).value = x === undefined || x === null ? "" : String(x);
+}
+function getVal(f) {
+  const id = "f_" + f.key;
+  if (f.type === "pair") return { el: $("#" + id + "_el").value, en: $("#" + id + "_en").value };
+  if (f.type === "bool") return $("#" + id).checked;
+  return $("#" + id).value;
+}
+function values() {
+  const v = {};
+  for (const f of FIELDS) {
+    if (f.only && f.only !== $("#f_mode").value) continue;
+    if (f.computed) continue;
+    if (f.type === "services") { if (LINES.length) v.services = LINES.map((l) => ({ ...l })); continue; }
+    const x = getVal(f);
+    if (f.type === "pair" ? (x.el.trim() || x.en.trim()) : f.type === "bool" ? true : String(x).trim()) v[f.key] = x;
+  }
+  return v;
+}
+function applyMode() {
+  for (const f of FIELDS) if (f.only) $("#w_" + f.key).style.display = f.only === $("#f_mode").value ? "" : "none";
+}
+function load(v, keys) {
+  lookupSeq++;
+  for (const f of FIELDS) if (!f.computed && (!keys || keys.includes(f.key))) setVal(f, v[f.key] !== undefined ? v[f.key] : f.default);
+  applyMode();
+  if (!keys || keys.includes("services")) recalc();
+}
+function clearMarks() { document.querySelectorAll(".f").forEach((d) => { d.classList.remove("bad"); d.querySelector(".msg").textContent = ""; }); }
+function show(r) {
+  const box = $("#result"); box.replaceChildren(); clearMarks();
+  if (r.ok) {
+    box.append(el("div", { className: "ok", textContent: `${r.final ? "Τελικό κείμενο" : "Σχέδιο"} έτοιμο: ${WHERE}/${r.folder}` }));
+    const b = el("button", { textContent: "Άνοιγμα φακέλου" });
+    b.onclick = () => api("/api/open", { folder: r.folder }).catch((e) => box.append(el("div", { className: "err", textContent: `Ο φάκελος δεν άνοιξε (${e.message}).` })));
+    box.append(b);
+    refreshEarlier();
+  } else {
+    box.append(el("div", { className: "err", textContent: "Δεν δημιουργήθηκε σύμβαση:" }));
+    for (const e of r.errors || []) {
+      box.append(el("div", { className: "err", textContent: `• ${e.label ? e.label + ": " : ""}${e.msg}${e.detail ? " (" + e.detail + ")" : ""}` }));
+      const w = e.key && $("#w_" + e.key);
+      if (w) { w.classList.add("bad"); w.querySelector(".msg").textContent = e.msg; }
+    }
+  }
+  for (const w of r.warnings || []) box.append(el("div", { className: "warn", textContent: "Προσοχή: " + w }));
+}
+async function refreshEarlier() {
+  const list = await api("/api/contracts"), s = $("#earlier");
+  s.replaceChildren(el("option", { value: "", textContent: "Φόρτωση από προηγούμενη σύμβαση…" }));
+  for (const n of list) s.append(el("option", { value: n, textContent: n }));
+}
+async function build(final) {
+  freshMin();
+  for (const b of document.querySelectorAll("button")) b.disabled = true;
+  $("#result").replaceChildren(el("div", { textContent: "Δημιουργία… (έλεγχοι, Word, PDF· περίπου ένα λεπτό)" }));
+  try { show(await api("/api/make", { values: values(), final })); }
+  catch (e) { show({ ok: false, errors: [{ msg: e.message || "ο server δεν απάντησε" }] }); }
+  finally { for (const b of document.querySelectorAll("button")) b.disabled = false; }
+}
+(async () => {
+  FIELDS = await api("/api/fields");
+  const info = await api("/api/info");
+  WHERE = info.contracts;
+  $("#where").textContent = `Τα αρχεία πηγαίνουν στον φάκελο ${info.contracts}`;
+  const form = $("#form");
+  for (const [g, title] of Object.entries(GROUPS)) {
+    const fs = el("fieldset", {}, [el("legend", { textContent: title })]);
+    const grid = el("div", { className: "grid" });
+    for (const f of FIELDS.filter((x) => x.group === g && !x.computed)) {
+      const wide = f.type === "pair" && !f.oneword && !["sign_place", "prov_rep_role", "cli_rep_role"].includes(f.key);
+      grid.append(el("div", { className: f.type === "services" ? "f full" : wide ? "f wide" : "f", id: "w_" + f.key }, [el("label", { textContent: f.label, htmlFor: f.type === "services" ? "pick" : "f_" + f.key }), input(f), el("div", { className: "msg" })]));
+    }
+    fs.append(grid);
+    // where the provider details live: on this computer and outside the kit, so a copy of the kit never carries them
+    if (g === "provider") fs.append(el("div", { className: "stored", textContent: `Αποθηκεύονται μόνο σε αυτόν τον υπολογιστή, έξω από τον φάκελο του κιτ: ${info.provider}` }));
+    form.append(fs);
+  }
+  const cat = await api("/api/catalog");
+  CATALOG = cat.items; UNITS = cat.units; CATS = cat.cats; PENTESTS = cat.pentests || {};
+  catShow();
+  if (cat.problem) $("#catMsg").replaceChildren(el("span", { style: "color:var(--err)", textContent: cat.problem }));
+  if (!CATALOG.length) $("#catBox").open = true;
+  $("#catAdd").onclick = (e) => { e.preventDefault(); $("#catRows").append(catRow()); };
+  $("#catSave").onclick = catSave;
+  load({});
+  // the template fills everything but the provider, the client, the number and the dates
+  const tpl = await api("/api/template");
+  TPL_KEYS = tpl.keys || [];
+  const tnotes = tpl.values ? applyTemplate(tpl) : [];
+  if (tpl.problem) tnotes.unshift(`Το πρότυπο δεν φορτώθηκε: ${tpl.problem}.`);
+  if (tpl.example) tnotes.unshift("Το πρότυπο έχει ενδεικτικές τιμές του κιτ (πόροι, τοποθεσία δεδομένων, υπεργολάβοι, υπηρεσίες). Διορθώστε τες και πατήστε «Αποθήκευση ως πρότυπο»· το τελικό κείμενο δεν δημιουργείται πριν από αυτό.");
+  if (!tpl.values && !tpl.problem) tnotes.push("Δεν υπάρχει πρότυπο ακόμα: η φόρμα δείχνει τις ενδεικτικές τιμές του κιτ. Συμπληρώστε υπηρεσίες και όρους μία φορά και πατήστε «Αποθήκευση ως πρότυπο»· το τελικό κείμενο δεν δημιουργείται πριν από αυτό.");
+  // the provider details; a saved file that cannot be read leaves the fields empty and says so
+  const prov = await api("/api/provider");
+  if (prov.problem) tnotes.unshift(`Τα στοιχεία του παρόχου δεν φορτώθηκαν: ${prov.problem}. Συμπληρώστε τα ξανά και πατήστε «Αποθήκευση στοιχείων παρόχου».`);
+  // what the server found about this computer (a missing program): first of all
+  tnotes.unshift(...(info.notes || []));
+  if (tnotes.length) { $("#tplNote").replaceChildren(...tnotes.map((t) => el("div", { textContent: t }))); $("#tplNote").style.display = ""; }
+  load(prov.problem ? {} : prov, FIELDS.filter((f) => f.group === "provider").map((f) => f.key));
+  // demo mode: the page says so and starts with the fictional client
+  if (info.demo) {
+    $("#demoBar").style.display = "block";
+    document.title = "DEMO · " + document.title;
+    load(info.demo_client || {}, FIELDS.filter((f) => f.group === "client").map((f) => f.key));
+  }
+  await suggest();
+  $("#saveTpl").onclick = saveTemplate;
+  $("#newContract").onclick = (e) => { e.preventDefault(); if (confirm("Νέα σύμβαση: η φόρμα ξαναγεμίζει από το πρότυπο και τα στοιχεία του πελάτη καθαρίζουν. Συνέχεια;")) location.reload(); };
+  $("#f_mode").onchange = () => { applyMode(); recalc(); };
+  for (const k of ["vat_rate", "n_inst", "consult_hours"]) { const b = $("#f_" + k); if (b) { b.addEventListener("input", recalc); b.addEventListener("change", recalc); } }
+  $("#saveProv").onclick = async (e) => {
+    e.preventDefault();
+    const v = {}; for (const f of FIELDS.filter((x) => x.group === "provider")) v[f.key] = getVal(f);
+    const r = await api("/api/provider", v).catch(() => ({ ok: false }));
+    $("#result").replaceChildren(el("div", { className: r.ok ? "ok" : "err", textContent: r.ok ? "Τα στοιχεία του παρόχου αποθηκεύτηκαν." : "Η αποθήκευση απέτυχε." }));
+  };
+  // the terms of an earlier contract stay its terms after the client is cleared: LOADED_FROM is reset only by "Νέα σύμβαση"
+  $("#clearClient").onclick = (e) => { e.preventDefault(); earlierSeq++; load({}, FIELDS.filter((f) => f.group === "client").map((f) => f.key)); };
+  let earlierSeq = 0;   // a late answer for a contract no longer selected is ignored
+  $("#earlier").onchange = async () => {
+    const n = $("#earlier").value, seq = ++earlierSeq; if (!n) return;
+    let old;
+    try { old = await api(`/api/contracts/${encodeURIComponent(n)}/values`); }
+    catch (e) { if (seq === earlierSeq) $("#result").replaceChildren(el("div", { className: "err", textContent: `Η σύμβαση δεν φορτώθηκε (${e.message}). Τα πεδία δεν άλλαξαν.` })); return; }
+    if (seq !== earlierSeq || $("#earlier").value !== n) return;
+    load(old);
+    LOADED_FROM = n;
+    // the signing date is never taken from an earlier contract: it is the day this one is handed over for signature
+    $("#f_sign_date").value = localIso(new Date());
+    const msgs = [el("div", { className: "warn", textContent: `Φορτώθηκαν οι τιμές της ${n}. Η ημερομηνία υπογραφής ορίστηκε στη σημερινή· ελέγξτε τον αριθμό σύμβασης και την Ημερομηνία Έναρξης.` })];
+    if (old.pentest === true && !LINES.some((l) => l.pentest)) msgs.push(el("div", { className: "warn", textContent: "Η δοκιμή παρείσδυσης της 2.2 βγαίνει πλέον από τις γραμμές υπηρεσιών: ορίστε το είδος στη γραμμή της (στήλη Κατηγορία), αλλιώς η 2.2 δεν την αναφέρει." }));
+    if (!old.services && old.fee_net) msgs.push(el("div", { className: "warn", textContent: `Παλιά σύμβαση χωρίς κατάλογο (αμοιβή ${old.fee_net} €): επιλέξτε τις υπηρεσίες από τον κατάλογο.` }));
+    $("#result").replaceChildren(...msgs);
+  };
+  $("#draft").onclick = (e) => { e.preventDefault(); build(false); };
+  $("#final").onclick = (e) => { e.preventDefault(); build(true); };
+  refreshEarlier();
+})();
+</script>
+</body>
+</html>

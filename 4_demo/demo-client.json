@@ -1,0 +1,19 @@
+{
+  "cli_name": "DEMO HOLDINGS S.A.",
+  "cli_address": "Οδός Πελάτη 2, 11111 Αθήνα",
+  "cli_afm": "987654324",
+  "cli_doy": "Β Δοκιμής",
+  "cli_gemi": "200000002000",
+  "cli_email": "info@demo.example",
+  "cli_rep_name": "Πελάτης Εκπρόσωπος",
+  "cli_rep_role": {
+    "el": "Διευθύνων Σύμβουλος",
+    "en": "Chief Executive Officer"
+  },
+  "cli_contact_name": "Υπεύθυνος Πελάτη",
+  "cli_contact_email": "it@demo.example",
+  "cli_contact_phone": "+30 210 0000002",
+  "cli_billing_email": "invoices@demo.example",
+  "cli_emergency_name": "Βάρδια Πελάτη",
+  "cli_emergency_phone": "+30 690 0000003"
+}

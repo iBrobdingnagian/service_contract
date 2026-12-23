@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "name": {
+        "el": "Φιλοξενία εφαρμογών και ERP",
+        "en": "Hosting of applications and ERP"
+      },
+      "cat": "hosting",
+      "unit": "month",
+      "price": "1.250,00"
+    },
+    {
+      "name": {
+        "el": "Αντίγραφα ασφαλείας εκτός έδρας",
+        "en": "Off-site backups"
+      },
+      "cat": "hosting",
+      "unit": "year",
+      "price": "5.000,00"
+    },
+    {
+      "name": {
+        "el": "Δοκιμή παρείσδυσης εξωτερική",
+        "en": "External penetration test"
+      },
+      "cat": "security",
+      "unit": "once",
+      "price": "6.000,00",
+      "pentest": "external"
+    },
+    {
+      "name": {
+        "el": "Δοκιμή παρείσδυσης εσωτερική",
+        "en": "Internal penetration test"
+      },
+      "cat": "security",
+      "unit": "once",
+      "price": "7.500,00",
+      "pentest": "internal"
+    },
+    {
+      "name": {
+        "el": "Δοκιμή παρείσδυσης εφαρμογής",
+        "en": "Application penetration test"
+      },
+      "cat": "security",
+      "unit": "once",
+      "price": "9.000,00",
+      "pentest": "application"
+    },
+    {
+      "name": {
+        "el": "Αξιολόγηση ευπαθειών",
+        "en": "Vulnerability assessment"
+      },
+      "cat": "security",
+      "unit": "year",
+      "price": "8.500,00"
+    },
+    {
+      "name": {
+        "el": "Συμβουλευτικές υπηρεσίες",
+        "en": "Consulting services"
+      },
+      "cat": "consulting",
+      "unit": "hour",
+      "price": "250,00"
+    }
+  ]
+}

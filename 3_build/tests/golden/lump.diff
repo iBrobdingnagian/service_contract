@@ -1,0 +1,348 @@
+3c3
+< Στην \[πόλη\], σήμερα \[ημερομηνία\], μεταξύ των:
+---
+> Στην Αθήνα, σήμερα \[ημερομηνία\], μεταξύ των:
+5c5
+< **(α)** της ετερόρρυθμης εταιρείας «\[επωνυμία\]» \[ελληνική επωνυμία όπως στο ΓΕΜΗ\], με έδρα \[διεύθυνση\], ΑΦΜ \[●\], ΔΟΥ \[●\], αρ. ΓΕΜΗ \[●\], email \[●\], που εκπροσωπείται νόμιμα από τον/την \[ονοματεπώνυμο, ιδιότητα\] (εφεξής ο «**Πάροχος**»), και
+---
+> **(α)** της ετερόρρυθμης εταιρείας «\[επωνυμία\]» \[ελληνική επωνυμία όπως στο ΓΕΜΗ\], με έδρα \[διεύθυνση\], ΑΦΜ \[●\], ΔΟΥ \[●\], αρ. ΓΕΜΗ \[●\], email \[●\], που εκπροσωπείται νόμιμα (εκπρόσωπος: \[ονοματεπώνυμο\], \[ιδιότητα\]) (εφεξής ο «**Πάροχος**»), και
+7c7
+< **(β)** της εταιρείας «\[επωνυμία Πελάτη\]», με έδρα \[διεύθυνση\], ΑΦΜ \[●\], ΔΟΥ \[●\], αρ. ΓΕΜΗ \[●\], email \[●\], που εκπροσωπείται νόμιμα από τον/την \[ονοματεπώνυμο, ιδιότητα\] (εφεξής ο «**Πελάτης**»),
+---
+> **(β)** της εταιρείας «\[επωνυμία Πελάτη\]», με έδρα \[διεύθυνση\], ΑΦΜ \[●\], ΔΟΥ \[●\], αρ. ΓΕΜΗ \[●\], email \[●\], που εκπροσωπείται νόμιμα (εκπρόσωπος: \[ονοματεπώνυμο\], \[ιδιότητα\]) (εφεξής ο «**Πελάτης**»),
+31c31
+< 1.3 Τα Παραρτήματα 1 (Επίπεδα εξυπηρέτησης), 2 (Εξουσιοδότηση ελέγχου ασφάλειας) και 3 (Επεξεργασία προσωπικών δεδομένων) αποτελούν αναπόσπαστο μέρος της Σύμβασης. Αν συγκρούονται με το κυρίως κείμενο, υπερισχύει το κυρίως κείμενο, εκτός από τα θέματα προσωπικών δεδομένων, όπου υπερισχύει το Παράρτημα 3.
+---
+> 1.3 Τα Παραρτήματα 1 (Επίπεδα εξυπηρέτησης), 2 (Εξουσιοδότηση ελέγχου ασφάλειας), 3 (Επεξεργασία προσωπικών δεδομένων) και 4 (Ανάλυση αμοιβής) αποτελούν αναπόσπαστο μέρος της Σύμβασης. Αν συγκρούονται με το κυρίως κείμενο, υπερισχύει το κυρίως κείμενο, εκτός από τα θέματα προσωπικών δεδομένων, όπου υπερισχύει το Παράρτημα 3.
+42c42
+< - Αντίγραφα ασφαλείας \[ημερησίως\], με διατήρηση \[30\] ημερών και δοκιμή επαναφοράς ανά \[εξάμηνο\].
+---
+> - Αντίγραφα ασφαλείας ημερησίως, με διατήρηση 30 ημερών και δοκιμή επαναφοράς ανά εξάμηνο.
+49d48
+< - &#91;Δοκιμή παρείσδυσης (penetration test): εξωτερική / εσωτερική / εφαρμογής.\]
+52c51
+< - Παρουσίαση ευρημάτων και \[ένας (1)\] επανέλεγχος εντός \[60\] ημερών από την παράδοση της έκθεσης.
+---
+> - Παρουσίαση ευρημάτων και ένας (1) επανέλεγχος εντός 60 ημερών από την παράδοση της έκθεσης.
+59,60c58,59
+< - Συνάντηση προόδου ανά \[μήνα\].
+< - Συνολικά έως \[●\] ώρες συμβουλευτικής. Οι αχρησιμοποίητες ώρες \[δεν\] μεταφέρονται μετά τη λήξη της Σύμβασης.
+---
+> - Συνάντηση προόδου ανά μήνα.
+> - Συνολικά έως \[●\] ώρες συμβουλευτικής. Οι αχρησιμοποίητες ώρες δεν μεταφέρονται μετά τη λήξη της Σύμβασης.
+74c73
+< 3.2 να διαθέτει κατάλληλα καταρτισμένο προσωπικό και να ορίσει υπεύθυνο επικοινωνίας: \[όνομα, email, τηλέφωνο\]·
+---
+> 3.2 να διαθέτει κατάλληλα καταρτισμένο προσωπικό και να ορίσει υπεύθυνο επικοινωνίας: \[όνομα\], \[email\], \[τηλέφωνο\]·
+82c81
+< 3.6 να ειδοποιεί τον Πελάτη για προγραμματισμένη συντήρηση τουλάχιστον \[3\] εργάσιμες ημέρες πριν·
+---
+> 3.6 να ειδοποιεί τον Πελάτη για προγραμματισμένη συντήρηση τουλάχιστον 3 εργάσιμες ημέρες πριν·
+84c83
+< 3.7 να ενημερώνει τον Πελάτη για περιστατικό ασφάλειας που τον αφορά χωρίς αδικαιολόγητη καθυστέρηση και το αργότερο εντός \[24\] ωρών αφότου το αντιληφθεί·
+---
+> 3.7 να ενημερώνει τον Πελάτη για περιστατικό ασφάλειας που τον αφορά χωρίς αδικαιολόγητη καθυστέρηση και το αργότερο εντός 24 ωρών αφότου το αντιληφθεί·
+90c89
+< 3.10 να παραδώσει την έκθεση αξιολόγησης εντός \[15\] εργάσιμων ημερών από την ολοκλήρωση των ελέγχων·
+---
+> 3.10 να παραδώσει την έκθεση αξιολόγησης εντός 15 εργάσιμων ημερών από την ολοκλήρωση των ελέγχων·
+104c103
+< 4.3 να ορίσει υπεύθυνο επικοινωνίας με εξουσία λήψης αποφάσεων: \[όνομα, email, τηλέφωνο\]·
+---
+> 4.3 να ορίσει υπεύθυνο επικοινωνίας με εξουσία λήψης αποφάσεων: \[όνομα\], \[email\], \[τηλέφωνο\]·
+106c105
+< 4.4 να απαντά σε αιτήματα έγκρισης ή διευκρίνισης εντός \[5\] εργάσιμων ημερών·
+---
+> 4.4 να απαντά σε αιτήματα έγκρισης ή διευκρίνισης εντός 5 εργάσιμων ημερών·
+128c127
+< 5.2 Η αμοιβή κατανέμεται ως εξής (καθαρές αξίες): Hosting \[●\] €, Security Assessment \[●\] €, Consulting \[●\] €.
+---
+> 5.2 Η αμοιβή κατανέμεται ως εξής (καθαρές αξίες): Hosting 20.000,00 €, Security Assessment 20.000,00 €, Consulting 10.000,00 €. Η ανάλυση ανά υπηρεσία περιέχεται στο Παράρτημα 4.
+132c131
+< 5.4 Το τιμολόγιο εξοφλείται εντός \[15\] ημερών από την παραλαβή του, με κατάθεση στον λογαριασμό του Παρόχου: Τράπεζα \[●\], IBAN \[●\].
+---
+> 5.4 Το τιμολόγιο εξοφλείται εντός 15 ημερών από την παραλαβή του, με κατάθεση στον λογαριασμό του Παρόχου: Τράπεζα \[●\], IBAN \[●\].
+138c137
+< 5.7 Αν το τιμολόγιο παραμένει ανεξόφλητο, ο Πάροχος μπορεί να αναστείλει τις Υπηρεσίες, αφού προειδοποιήσει γραπτώς τον Πελάτη και παρέλθουν \[15\] ημέρες χωρίς πληρωμή. Κατά την αναστολή δεν διαγράφονται δεδομένα του Πελάτη.
+---
+> 5.7 Αν το τιμολόγιο παραμένει ανεξόφλητο, ο Πάροχος μπορεί να αναστείλει τις Υπηρεσίες, αφού προειδοποιήσει γραπτώς τον Πελάτη και παρέλθουν 15 ημέρες χωρίς πληρωμή. Κατά την αναστολή δεν διαγράφονται δεδομένα του Πελάτη.
+140c139
+< 5.8 Τα τιμολόγια εκδίδονται και διαβιβάζονται ηλεκτρονικά κατά την ισχύουσα νομοθεσία (ηλεκτρονική τιμολόγηση και πλατφόρμα myDATA της ΑΑΔΕ). Κάθε τιμολόγιο αναγράφει τον αριθμό της Σύμβασης και, αν ο Πελάτης το ζητήσει, τον αριθμό της εντολής αγοράς του. Στοιχεία τιμολόγησης του Πελάτη: \[επωνυμία, ΑΦΜ, ΔΟΥ, διεύθυνση, email παραλαβής τιμολογίων\].
+---
+> 5.8 Τα τιμολόγια εκδίδονται και διαβιβάζονται ηλεκτρονικά κατά την ισχύουσα νομοθεσία (ηλεκτρονική τιμολόγηση και πλατφόρμα myDATA της ΑΑΔΕ). Κάθε τιμολόγιο αναγράφει τον αριθμό της Σύμβασης και, αν ο Πελάτης το ζητήσει, τον αριθμό της εντολής αγοράς του. Στοιχεία τιμολόγησης του Πελάτη: \[επωνυμία Πελάτη\], ΑΦΜ \[●\], ΔΟΥ \[●\], \[διεύθυνση\], \[email παραλαβής τιμολογίων\].
+150c149
+< 6.3 Κάθε μέρος μπορεί να καταγγείλει τη Σύμβαση για σπουδαίο λόγο, ιδίως αν το άλλο μέρος παραβεί ουσιώδη όρο και δεν επανορθώσει εντός \[30\] ημερών από γραπτή ειδοποίηση.
+---
+> 6.3 Κάθε μέρος μπορεί να καταγγείλει τη Σύμβαση για σπουδαίο λόγο, ιδίως αν το άλλο μέρος παραβεί ουσιώδη όρο και δεν επανορθώσει εντός 30 ημερών από γραπτή ειδοποίηση.
+152c151
+< 6.4 Σε πρόωρη λήξη, ο Πελάτης οφείλει την αμοιβή για τις Υπηρεσίες που παρασχέθηκαν έως τότε, με βάση την κατανομή του Άρθρου 5.2 ή, αν αυτή δεν έχει συμπληρωθεί, κατ’ αναλογία του χρόνου ισχύος της Σύμβασης προς τους δώδεκα (12) μήνες. Ποσά που προκαταβλήθηκαν για Υπηρεσίες που δεν παρασχέθηκαν επιστρέφονται, μαζί με τον αναλογούντα ΦΠΑ, με έκδοση πιστωτικού τιμολογίου, εντός \[30\] ημερών από τη λήξη. Αξιώσεις αποζημίωσης δεν θίγονται.
+---
+> 6.4 Σε πρόωρη λήξη, ο Πελάτης οφείλει την αμοιβή για τις Υπηρεσίες που παρασχέθηκαν έως τότε, με βάση την κατανομή του Άρθρου 5.2 ή, αν αυτή δεν έχει συμπληρωθεί, κατ’ αναλογία του χρόνου ισχύος της Σύμβασης προς τους δώδεκα (12) μήνες. Ποσά που προκαταβλήθηκαν για Υπηρεσίες που δεν παρασχέθηκαν επιστρέφονται, μαζί με τον αναλογούντα ΦΠΑ, με έκδοση πιστωτικού τιμολογίου, εντός 30 ημερών από τη λήξη. Αξιώσεις αποζημίωσης δεν θίγονται.
+154c153
+< 6.5 Για \[30\] ημέρες μετά τη λήξη, ο Πάροχος διαθέτει στον Πελάτη τα δεδομένα του σε κοινώς χρησιμοποιούμενη μορφή. Έπειτα τα διαγράφει οριστικά, εκτός αν ο νόμος επιβάλλει τη διατήρησή τους.
+---
+> 6.5 Για 30 ημέρες μετά τη λήξη, ο Πάροχος διαθέτει στον Πελάτη τα δεδομένα του σε κοινώς χρησιμοποιούμενη μορφή. Έπειτα τα διαγράφει οριστικά, εκτός αν ο νόμος επιβάλλει τη διατήρησή τους.
+164c163
+< 7.4 Η υποχρέωση ισχύει για \[πέντε (5)\] έτη μετά τη λήξη.
+---
+> 7.4 Η υποχρέωση ισχύει για πέντε (5) έτη μετά τη λήξη.
+182c181
+< 10.2 Η συνολική ευθύνη κάθε μέρους από τη Σύμβαση περιορίζεται στο ποσό των \[50.000,00\] €. Ο περιορισμός δεν αφορά την υποχρέωση πληρωμής της αμοιβής ούτε την επιστροφή προκαταβληθέντων ποσών κατά το Άρθρο 6.4.
+---
+> 10.2 Η συνολική ευθύνη κάθε μέρους από τη Σύμβαση περιορίζεται στο ποσό των 50.000,00 €. Ο περιορισμός δεν αφορά την υποχρέωση πληρωμής της αμοιβής ούτε την επιστροφή προκαταβληθέντων ποσών κατά το Άρθρο 6.4.
+192c191
+< Κανένα μέρος δεν ευθύνεται για αδυναμία εκπλήρωσης λόγω γεγονότος εκτός του εύλογου ελέγχου του, εφόσον ειδοποιήσει αμέσως το άλλο. Αν το γεγονός διαρκέσει πάνω από \[60\] ημέρες, κάθε μέρος μπορεί να καταγγείλει τη Σύμβαση. Η ανωτέρα βία δεν αναστέλλει την πληρωμή Υπηρεσιών που έχουν ήδη παρασχεθεί.
+---
+> Κανένα μέρος δεν ευθύνεται για αδυναμία εκπλήρωσης λόγω γεγονότος εκτός του εύλογου ελέγχου του, εφόσον ειδοποιήσει αμέσως το άλλο. Αν το γεγονός διαρκέσει πάνω από 60 ημέρες, κάθε μέρος μπορεί να καταγγείλει τη Σύμβαση. Η ανωτέρα βία δεν αναστέλλει την πληρωμή Υπηρεσιών που έχουν ήδη παρασχεθεί.
+196c195
+< 12.1 Η Σύμβαση διέπεται από το ελληνικό δίκαιο. Αρμόδια ορίζονται τα δικαστήρια \[Αθηνών\].
+---
+> 12.1 Η Σύμβαση διέπεται από το ελληνικό δίκαιο. Αρμόδια ορίζονται τα δικαστήρια Αθηνών.
+206c205
+< 12.6 Οι ειδοποιήσεις αποστέλλονται στα email των συμβαλλομένων. Η καταγγελία αποστέλλεται και με \[συστημένη επιστολή / εξώδικη δήλωση\].
+---
+> 12.6 Οι ειδοποιήσεις αποστέλλονται στα email των συμβαλλομένων. Η καταγγελία αποστέλλεται και με συστημένη επιστολή ή εξώδικη δήλωση.
+222,224c221,223
+< | \[επωνυμία\] | \[επωνυμία\] |
+< | Όνομα: \[●\] | Όνομα: \[●\] |
+< | Ιδιότητα: \[●\] | Ιδιότητα: \[●\] |
+---
+> | \[επωνυμία\] | \[επωνυμία Πελάτη\] |
+> | Όνομα: \[ονοματεπώνυμο\] | Όνομα: \[ονοματεπώνυμο\] |
+> | Ιδιότητα: \[ιδιότητα\] | Ιδιότητα: \[ιδιότητα\] |
+230c229
+< Στόχος μηνιαίας διαθεσιμότητας hosting: 99,9%, εκτός προγραμματισμένης συντήρησης, ανωτέρας βίας και αιτιών που οφείλονται στον Πελάτη. Ώρες υποστήριξης: κρίσιμα περιστατικά 24 ώρες την ημέρα, 7 ημέρες την εβδομάδα· λοιπά αιτήματα \[Δευτέρα–Παρασκευή, 09:00–17:00\].
+---
+> Στόχος μηνιαίας διαθεσιμότητας hosting: 99,9%, εκτός προγραμματισμένης συντήρησης, ανωτέρας βίας και αιτιών που οφείλονται στον Πελάτη. Ώρες υποστήριξης: κρίσιμα περιστατικά 24 ώρες την ημέρα, 7 ημέρες την εβδομάδα· λοιπά αιτήματα Δευτέρα–Παρασκευή, 09:00–17:00.
+234,236c233,235
+< | Κρίσιμη | Πλήρης διακοπή λειτουργίας | \[1\] ώρα | \[4\] ώρες |
+< | Υψηλή | Σοβαρή υποβάθμιση λειτουργίας | \[4\] ώρες υποστήριξης | \[1\] εργάσιμη ημέρα |
+< | Κανονική | Μικρό πρόβλημα ή αίτημα | \[1\] εργάσιμη ημέρα | \[3\] εργάσιμες ημέρες |
+---
+> | Κρίσιμη | Πλήρης διακοπή λειτουργίας | 1 ώρα | 4 ώρες |
+> | Υψηλή | Σοβαρή υποβάθμιση λειτουργίας | 4 ώρες υποστήριξης | 1 εργάσιμη ημέρα |
+> | Κανονική | Μικρό πρόβλημα ή αίτημα | 1 εργάσιμη ημέρα | 3 εργάσιμες ημέρες |
+238c237
+< Αν η διαθεσιμότητα ενός μήνα πέσει κάτω από τον στόχο, ο Πελάτης δικαιούται πίστωση \[5\]% της μηνιαίας αναλογίας της αμοιβής hosting, εφόσον τη ζητήσει εντός \[30\] ημερών. Η πίστωση συμψηφίζεται με το επόμενο τιμολόγιο ή, αν δεν εκδίδεται επόμενο τιμολόγιο, με έκδοση πιστωτικού τιμολογίου και επιστροφή του ποσού εντός \[30\] ημερών.
+---
+> Αν η διαθεσιμότητα ενός μήνα πέσει κάτω από τον στόχο, ο Πελάτης δικαιούται πίστωση 5% της μηνιαίας αναλογίας της αμοιβής hosting, εφόσον τη ζητήσει εντός 30 ημερών. Η πίστωση συμψηφίζεται με το επόμενο τιμολόγιο ή, αν δεν εκδίδεται επόμενο τιμολόγιο, με έκδοση πιστωτικού τιμολογίου και επιστροφή του ποσού εντός 30 ημερών.
+246,253c245,252
+< | Συστήματα εντός εύρους (IP, domains, εφαρμογές) | \[●\] |
+< | Συστήματα εκτός εύρους | \[●\] |
+< | Περίοδος και ώρες ελέγχου | \[●\] |
+< | Επιτρεπόμενες μέθοδοι | \[●\] |
+< | Απαγορευμένες μέθοδοι | Επιθέσεις άρνησης υπηρεσίας (DoS), \[κοινωνική μηχανική\], \[●\] |
+< | Διευθύνσεις IP του Παρόχου | \[●\] |
+< | Επαφή έκτακτης ανάγκης Πελάτη | \[όνομα, τηλέφωνο\] |
+< | Τρίτοι που έχουν συναινέσει | \[●\] |
+---
+> | Συστήματα εντός εύρους (IP, domains, εφαρμογές) | …………………… |
+> | Συστήματα εκτός εύρους | …………………… |
+> | Περίοδος και ώρες ελέγχου | …………………… |
+> | Επιτρεπόμενες μέθοδοι | …………………… |
+> | Απαγορευμένες μέθοδοι | Επιθέσεις άρνησης υπηρεσίας (DoS), κοινωνική μηχανική, …………………… |
+> | Διευθύνσεις IP του Παρόχου | …………………… |
+> | Επαφή έκτακτης ανάγκης Πελάτη | \[όνομα\], \[τηλέφωνο\] |
+> | Τρίτοι που έχουν συναινέσει | …………………… |
+265,266c264,265
+< | Κατηγορίες υποκειμένων | \[πελάτες, εργαζόμενοι, χρήστες\] |
+< | Είδη δεδομένων | \[στοιχεία ταυτότητας και επικοινωνίας, αρχεία καταγραφής\] |
+---
+> | Κατηγορίες υποκειμένων | πελάτες, εργαζόμενοι, χρήστες |
+> | Είδη δεδομένων | στοιχεία ταυτότητας και επικοινωνίας, αρχεία καταγραφής |
+274c273
+< - ενημερώνει τον Πελάτη \[30\] ημέρες πριν προσθέσει ή αντικαταστήσει υπεργολάβο, ώστε ο Πελάτης να μπορεί να αντιταχθεί, επιβάλλει στον υπεργολάβο τις ίδιες υποχρεώσεις και παραμένει υπεύθυνος για αυτόν·
+---
+> - ενημερώνει τον Πελάτη 30 ημέρες πριν προσθέσει ή αντικαταστήσει υπεργολάβο, ώστε ο Πελάτης να μπορεί να αντιταχθεί, επιβάλλει στον υπεργολάβο τις ίδιες υποχρεώσεις και παραμένει υπεύθυνος για αυτόν·
+276c275
+< - γνωστοποιεί στον Πελάτη κάθε παραβίαση δεδομένων χωρίς αδικαιολόγητη καθυστέρηση και το αργότερο εντός \[24\] ωρών αφότου την αντιληφθεί·
+---
+> - γνωστοποιεί στον Πελάτη κάθε παραβίαση δεδομένων χωρίς αδικαιολόγητη καθυστέρηση και το αργότερο εντός 24 ωρών αφότου την αντιληφθεί·
+280a280,292
+> ### Παράρτημα 4 – Ανάλυση αμοιβής
+> 
+> Ο πίνακας αναλύει ανά υπηρεσία την ετήσια αμοιβή του Άρθρου 5.1. Οι τιμές είναι καθαρές, χωρίς ΦΠΑ.
+> 
+> | Υπηρεσία | Κατηγορία | Ποσότητα | Τιμή μονάδας (€) | Ποσό (€) |
+> | --- | --- | --- | --- | --- |
+> | Φιλοξενία | Hosting | 1 (εφάπαξ) | 20.000,00 | 20.000,00 |
+> | Έλεγχος ασφάλειας | Security Assessment | 1 (εφάπαξ) | 20.000,00 | 20.000,00 |
+> | Συμβουλευτική | Consulting | 1 (εφάπαξ) | 10.000,00 | 10.000,00 |
+> | **Σύνολο** |  |  |  | **50.000,00** |
+> 
+> Το άθροισμα των ποσών κάθε κατηγορίας ισούται με το αντίστοιχο ποσό του Άρθρου 5.2. Η ανάλυση δεν μεταβάλλει τον τρόπο πληρωμής του Άρθρου 5.3 ούτε το αντικείμενο των Υπηρεσιών του Άρθρου 2. Ποσότητες που δεν χρησιμοποιούνται δεν μειώνουν την αμοιβή, με την επιφύλαξη του Άρθρου 6.4. Πρόσθετες εργασίες χρεώνονται κατά το Άρθρο 2.5.
+> 
+283c295
+< In \[city\], on \[date\], between:
+---
+> In Athens, on \[date\], between:
+285c297
+< **(a)** the limited partnership \[name\] \[Greek name as registered with GEMI\], with its registered office at \[address\], VAT No. \[●\], Tax Office \[●\], GEMI No. \[●\], email \[●\], legally represented by \[full name, capacity\] (the “**Provider**”), and
+---
+> **(a)** the limited partnership \[name\] \[Greek name as registered with GEMI\], with its registered office at \[address\], VAT No. \[●\], Tax Office \[●\], GEMI No. \[●\], email \[●\], legally represented by \[full name\], \[capacity\] (the “**Provider**”), and
+287c299
+< **(b)** the company \[Client name\], with its registered office at \[address\], VAT No. \[●\], Tax Office \[●\], GEMI No. \[●\], email \[●\], legally represented by \[full name, capacity\] (the “**Client**”),
+---
+> **(b)** the company \[Client name\], with its registered office at \[address\], VAT No. \[●\], Tax Office \[●\], GEMI No. \[●\], email \[●\], legally represented by \[full name\], \[capacity\] (the “**Client**”),
+311c323
+< 1.3 Annexes 1 (Service levels), 2 (Security testing authorisation) and 3 (Personal data processing) form an integral part of this Agreement. If they conflict with the main text, the main text prevails, except on personal data matters, where Annex 3 prevails.
+---
+> 1.3 Annexes 1 (Service levels), 2 (Security testing authorisation), 3 (Personal data processing) and 4 (Fee breakdown) form an integral part of this Agreement. If they conflict with the main text, the main text prevails, except on personal data matters, where Annex 3 prevails.
+322c334
+< - Backups \[daily\], retained for \[30\] days, with a restore test every \[six months\].
+---
+> - Backups daily, retained for 30 days, with a restore test every six months.
+329d340
+< - &#91;Penetration test: external / internal / application.\]
+332c343
+< - Presentation of findings and \[one (1)\] retest within \[60\] days of delivery of the report.
+---
+> - Presentation of findings and one (1) retest within 60 days of delivery of the report.
+339,340c350,351
+< - A progress meeting every \[month\].
+< - Up to \[●\] consulting hours in total. Unused hours \[do not\] carry over after the Agreement ends.
+---
+> - A progress meeting every month.
+> - Up to \[●\] consulting hours in total. Unused hours do not carry over after the Agreement ends.
+354c365
+< 3.2 assign suitably qualified staff and appoint a contact person: \[name, email, telephone\];
+---
+> 3.2 assign suitably qualified staff and appoint a contact person: \[name\], \[email\], \[telephone\];
+362c373
+< 3.6 notify the Client of scheduled maintenance at least \[3\] business days in advance;
+---
+> 3.6 notify the Client of scheduled maintenance at least 3 business days in advance;
+364c375
+< 3.7 inform the Client of any security incident affecting it without undue delay and no later than \[24\] hours after becoming aware of it;
+---
+> 3.7 inform the Client of any security incident affecting it without undue delay and no later than 24 hours after becoming aware of it;
+370c381
+< 3.10 deliver the assessment report within \[15\] business days of completion of testing;
+---
+> 3.10 deliver the assessment report within 15 business days of completion of testing;
+384c395
+< 4.3 appoint a contact person with decision-making authority: \[name, email, telephone\];
+---
+> 4.3 appoint a contact person with decision-making authority: \[name\], \[email\], \[telephone\];
+386c397
+< 4.4 respond to requests for approval or clarification within \[5\] business days;
+---
+> 4.4 respond to requests for approval or clarification within 5 business days;
+408c419
+< 5.2 The fee is allocated as follows (net amounts): Hosting €\[●\], Security assessment €\[●\], Consulting €\[●\].
+---
+> 5.2 The fee is allocated as follows (net amounts): Hosting €20,000.00, Security assessment €20,000.00, Consulting €10,000.00. The breakdown by service is set out in Annex 4.
+412c423
+< 5.4 The invoice is payable within \[15\] days of receipt, by transfer to the Provider’s account: Bank \[●\], IBAN \[●\].
+---
+> 5.4 The invoice is payable within 15 days of receipt, by transfer to the Provider’s account: Bank \[●\], IBAN \[●\].
+418c429
+< 5.7 If the invoice remains unpaid, the Provider may suspend the Services after giving the Client written warning and once \[15\] days have passed without payment. No Client data is deleted during suspension.
+---
+> 5.7 If the invoice remains unpaid, the Provider may suspend the Services after giving the Client written warning and once 15 days have passed without payment. No Client data is deleted during suspension.
+420c431
+< 5.8 Invoices are issued and transmitted electronically in accordance with the law in force (electronic invoicing and the AADE myDATA platform). Each invoice states the Agreement number and, if the Client so requests, its purchase order number. Client billing details: \[name, VAT No., Tax Office, address, email for invoices\].
+---
+> 5.8 Invoices are issued and transmitted electronically in accordance with the law in force (electronic invoicing and the AADE myDATA platform). Each invoice states the Agreement number and, if the Client so requests, its purchase order number. Client billing details: \[Client name\], VAT No. \[●\], Tax Office \[●\], \[address\], \[email for invoices\].
+430c441
+< 6.3 Either party may terminate the Agreement for good cause, in particular if the other party breaches a material term and fails to remedy the breach within \[30\] days of written notice.
+---
+> 6.3 Either party may terminate the Agreement for good cause, in particular if the other party breaches a material term and fails to remedy the breach within 30 days of written notice.
+432c443
+< 6.4 On early termination, the Client owes the fee for Services provided up to that point, based on the allocation in Article 5.2 or, if that allocation has not been completed, pro rata to the time the Agreement was in force out of twelve (12) months. Amounts prepaid for Services not provided are refunded, with the VAT on them, by a credit note within \[30\] days of termination. Claims for damages are unaffected.
+---
+> 6.4 On early termination, the Client owes the fee for Services provided up to that point, based on the allocation in Article 5.2 or, if that allocation has not been completed, pro rata to the time the Agreement was in force out of twelve (12) months. Amounts prepaid for Services not provided are refunded, with the VAT on them, by a credit note within 30 days of termination. Claims for damages are unaffected.
+434c445
+< 6.5 For \[30\] days after termination, the Provider shall make the Client’s data available to it in a commonly used format. It shall then permanently delete the data, unless the law requires its retention.
+---
+> 6.5 For 30 days after termination, the Provider shall make the Client’s data available to it in a commonly used format. It shall then permanently delete the data, unless the law requires its retention.
+444c455
+< 7.4 This obligation continues for \[five (5)\] years after termination.
+---
+> 7.4 This obligation continues for five (5) years after termination.
+462c473
+< 10.2 Each party’s total liability under this Agreement is limited to €\[50,000.00\]. This limit does not apply to the obligation to pay the fee or to the refund of prepaid amounts under Article 6.4.
+---
+> 10.2 Each party’s total liability under this Agreement is limited to €50,000.00. This limit does not apply to the obligation to pay the fee or to the refund of prepaid amounts under Article 6.4.
+472c483
+< Neither party is liable for failure to perform due to an event beyond its reasonable control, provided it notifies the other immediately. If the event lasts more than \[60\] days, either party may terminate the Agreement. Force majeure does not suspend payment for Services already provided.
+---
+> Neither party is liable for failure to perform due to an event beyond its reasonable control, provided it notifies the other immediately. If the event lasts more than 60 days, either party may terminate the Agreement. Force majeure does not suspend payment for Services already provided.
+476c487
+< 12.1 This Agreement is governed by Greek law. The courts of \[Athens\] have jurisdiction.
+---
+> 12.1 This Agreement is governed by Greek law. The courts of Athens have jurisdiction.
+486c497
+< 12.6 Notices are sent to the parties’ email addresses. Notice of termination is also sent by \[registered letter / extrajudicial notice\].
+---
+> 12.6 Notices are sent to the parties’ email addresses. Notice of termination is also sent by registered letter or extrajudicial notice.
+502,504c513,515
+< | \[name\] | \[company name\] |
+< | Name: \[●\] | Name: \[●\] |
+< | Capacity: \[●\] | Capacity: \[●\] |
+---
+> | \[name\] | \[Client name\] |
+> | Name: \[full name\] | Name: \[full name\] |
+> | Capacity: \[capacity\] | Capacity: \[capacity\] |
+510c521
+< Monthly hosting availability target: 99.9%, excluding scheduled maintenance, force majeure and causes attributable to the Client. Support hours: critical incidents 24 hours a day, 7 days a week; other requests \[Monday–Friday, 09:00–17:00\].
+---
+> Monthly hosting availability target: 99.9%, excluding scheduled maintenance, force majeure and causes attributable to the Client. Support hours: critical incidents 24 hours a day, 7 days a week; other requests Monday–Friday, 09:00–17:00.
+514,516c525,527
+< | Critical | Complete outage | \[1\] hour | \[4\] hours |
+< | High | Serious degradation | \[4\] support hours | \[1\] business day |
+< | Normal | Minor issue or request | \[1\] business day | \[3\] business days |
+---
+> | Critical | Complete outage | 1 hour | 4 hours |
+> | High | Serious degradation | 4 support hours | 1 business day |
+> | Normal | Minor issue or request | 1 business day | 3 business days |
+518c529
+< If availability in a given month falls below the target, the Client is entitled to a credit of \[5\]% of the monthly share of the hosting fee, provided it claims the credit within \[30\] days. The credit is set off against the next invoice or, if no further invoice is issued, settled by a credit note and the amount refunded within \[30\] days.
+---
+> If availability in a given month falls below the target, the Client is entitled to a credit of 5% of the monthly share of the hosting fee, provided it claims the credit within 30 days. The credit is set off against the next invoice or, if no further invoice is issued, settled by a credit note and the amount refunded within 30 days.
+526,533c537,544
+< | In-scope systems (IPs, domains, applications) | \[●\] |
+< | Out-of-scope systems | \[●\] |
+< | Testing period and hours | \[●\] |
+< | Permitted methods | \[●\] |
+< | Prohibited methods | Denial-of-service (DoS) attacks, \[social engineering\], \[●\] |
+< | Provider’s IP addresses | \[●\] |
+< | Client’s emergency contact | \[name, telephone\] |
+< | Third parties that have consented | \[●\] |
+---
+> | In-scope systems (IPs, domains, applications) | …………………… |
+> | Out-of-scope systems | …………………… |
+> | Testing period and hours | …………………… |
+> | Permitted methods | …………………… |
+> | Prohibited methods | Denial-of-service (DoS) attacks, social engineering, …………………… |
+> | Provider’s IP addresses | …………………… |
+> | Client’s emergency contact | \[name\], \[telephone\] |
+> | Third parties that have consented | …………………… |
+545,546c556,557
+< | Categories of data subjects | \[customers, employees, users\] |
+< | Types of data | \[identity and contact details, log files\] |
+---
+> | Categories of data subjects | customers, employees, users |
+> | Types of data | identity and contact details, log files |
+554c565
+< - inform the Client \[30\] days before adding or replacing a sub-processor, so that the Client may object; impose on each sub-processor the same obligations as under this Annex; and remain liable to the Client for each sub-processor;
+---
+> - inform the Client 30 days before adding or replacing a sub-processor, so that the Client may object; impose on each sub-processor the same obligations as under this Annex; and remain liable to the Client for each sub-processor;
+556c567
+< - notify the Client of any personal data breach without undue delay and no later than \[24\] hours after becoming aware of it;
+---
+> - notify the Client of any personal data breach without undue delay and no later than 24 hours after becoming aware of it;
+559a571,583
+> 
+> ### Annex 4 – Fee breakdown
+> 
+> This table breaks down the annual fee under Article 5.1 by service. Prices are net of VAT.
+> 
+> | Service | Category | Quantity | Unit price (€) | Amount (€) |
+> | --- | --- | --- | --- | --- |
+> | Hosting | Hosting | 1 (one-off) | 20,000.00 | 20,000.00 |
+> | Security testing | Security assessment | 1 (one-off) | 20,000.00 | 20,000.00 |
+> | Consulting | Consulting | 1 (one-off) | 10,000.00 | 10,000.00 |
+> | **Total** |  |  |  | **50,000.00** |
+> 
+> The amounts of each category add up to the corresponding amount in Article 5.2. This breakdown does not change the payment terms of Article 5.3 or the scope of the Services under Article 2. Unused quantities do not reduce the fee, without prejudice to Article 6.4. Additional work is charged in accordance with Article 2.5.

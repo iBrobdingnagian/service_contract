@@ -1,0 +1,19 @@
+{
+  "prov_trade": "ACME IT SERVICES L.P.",
+  "prov_reg_name": "ΑΚΜΗ ΠΛΗΡΟΦΟΡΙΚΗ ΕΕ",
+  "prov_address": "Οδός Δοκιμής 1, 10000 Αθήνα",
+  "prov_afm": "123456783",
+  "prov_doy": "Α Δοκιμής",
+  "prov_gemi": "100000001000",
+  "prov_email": "info@provider.example",
+  "prov_rep_name": "Δοκιμαστικός Εκπρόσωπος",
+  "prov_rep_role": {
+    "el": "Διαχειριστής",
+    "en": "Managing Partner"
+  },
+  "prov_contact_name": "Υπεύθυνος Παρόχου",
+  "prov_contact_email": "ops@provider.example",
+  "prov_contact_phone": "+30 210 0000001",
+  "bank": "Δοκιμαστική Τράπεζα",
+  "iban": "GR16 0110 1250 0000 0001 2300 695"
+}

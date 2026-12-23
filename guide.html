@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Σύμβαση παροχής υπηρεσιών – οδηγός συμπλήρωσης</title>
+<style>
+  :root {
+    --navy: #1F3864; --navy2: #2b4f8f; --blue: #2f6fed; --ink: #1d2330; --muted: #5b6780; --bg: #f4f6fb; --card: #ffffff;
+    --line: #d5dbe8; --soft: #eef2f9; --ok: #1b7a3d; --okbg: #e6f5ea; --warn: #8a5a00; --warnbg: #fff6dc; --err: #b00020; --errbg: #fdecee;
+    --demo: #9a3412; --shadow: 0 10px 30px rgba(31, 56, 100, .10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e6eaf4; --muted: #9aa6c2; --bg: #0e1320; --card: #171d2e; --line: #2a3350; --soft: #1d2540; --ok: #5fd08a; --okbg: #14301f;
+      --warn: #f1c45c; --warnbg: #33290d; --err: #ff8a98; --errbg: #3a1620; --blue: #7aa5ff; --shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body { margin: 0; font: 16px/1.55 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .9em; }
+  code { background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere; }
+  /* a column never grows wider than its share because of a long word or a table inside it */
+  .two > *, .sim > *, .papers > *, .hero .wrap > * { min-width: 0; }
+  .mock { overflow-x: auto; } .mock .g > *, .mock .afm > * { min-width: 0; }
+  b.ui, span.ui { font-weight: 600; } b.ui { white-space: nowrap; }
+  b.ui::before { content: "«"; } b.ui::after { content: "»"; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- hero ---------- */
+  .hero { background: linear-gradient(135deg, #16294b 0%, var(--navy) 45%, var(--navy2) 100%); color: #fff; padding: 42px 0 30px; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.35fr; gap: 26px; align-items: center; max-width: 1240px; }
+  .hero h1 { margin: 0 0 10px; font-size: 34px; line-height: 1.15; letter-spacing: -.01em; }
+  .hero p { margin: 0 0 16px; font-size: 17px; opacity: .92; max-width: 34em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { display: inline-flex; flex-direction: column; gap: 2px; background: rgba(255, 255, 255, .10); border: 1px solid rgba(255, 255, 255, .25); border-radius: 12px; padding: 9px 14px; font-size: 13px; }
+  .chip b { font-size: 14px; } .chip code { background: rgba(0, 0, 0, .25); border-color: transparent; color: #fff; }
+  .chip.demo { background: rgba(240, 150, 70, .22); border-color: rgba(255, 190, 120, .55); }
+  .hero-art { width: 100%; height: auto; }
+  .hero-art .s-card { fill: #fff; } .hero-art .s-bar { fill: #dfe6f5; } .hero-art .s-lab { fill: #b9c4dc; } .hero-art .s-in { fill: #eef2f9; stroke: #cfd8ea; }
+  .hero-art .s-type { fill: #1F3864; transform-box: fill-box; transform-origin: left center; animation: h-type 10s infinite both; }
+  .hero-art .s-btn { fill: #2f6fed; transform-box: fill-box; transform-origin: center; animation: h-btn 10s infinite both; }
+  .hero-art .s-flow { stroke: rgba(255, 255, 255, .45); stroke-width: 2; stroke-dasharray: 5 7; fill: none; }
+  .hero-art .s-node { fill: #2b4f8f; stroke: rgba(255, 255, 255, .7); stroke-width: 1.5; animation: h-node 10s infinite both; }
+  .hero-art .s-nt { fill: #fff; font: 700 10px -apple-system, Arial, sans-serif; text-anchor: middle; }
+  .hero-art .s-cap { fill: rgba(255, 255, 255, .9); font: 12px -apple-system, Arial, sans-serif; text-anchor: middle; }
+  .hero-art .s-dot { fill: #ffd27a; opacity: 0; animation: h-dot 10s infinite both; }
+  .hero-art .s-doc { animation: h-doc 10s infinite both; transform-box: fill-box; transform-origin: center bottom; }
+  .hero-art .s-sheet { fill: #fff; } .hero-art .s-fold { fill: #cfd8ea; } .hero-art .s-ln { fill: #c3cde2; }
+  .hero-art .s-tag { font: 700 12px -apple-system, Arial, sans-serif; text-anchor: middle; fill: #1F3864; }
+  .hero-art .s-ok { fill: #34c26b; transform-box: fill-box; transform-origin: center; animation: h-ok 10s infinite both; }
+  @keyframes h-type { 0%, var(--a, 4%) { transform: scaleX(0); } var(--b, 12%), 96% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  @keyframes h-btn { 0%, 38%, 46%, 100% { transform: scale(1); } 42% { transform: scale(1.12); } }
+  @keyframes h-dot { 0%, 44% { transform: translateX(0); opacity: 0; } 46% { opacity: 1; } 60% { transform: translateX(196px); opacity: 1; } 63%, 100% { transform: translateX(196px); opacity: 0; } }
+  @keyframes h-node { 0%, var(--a, 46%), 100% { fill: #2b4f8f; } var(--b, 50%), 94% { fill: #34a866; } }
+  @keyframes h-doc { 0%, var(--a, 60%) { opacity: 0; transform: translateY(14px) scale(.9); } var(--b, 66%), 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes h-ok { 0%, 80% { transform: scale(0); } 85% { transform: scale(1.25); } 88%, 95% { transform: scale(1); } 100% { transform: scale(0); } }
+
+  /* ---------- step navigation ---------- */
+  .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { position: relative; display: flex; gap: 2px; overflow-x: auto; padding-top: 9px; padding-bottom: 9px; scrollbar-width: none; max-width: 1240px; }
+  .nav .wrap::-webkit-scrollbar { display: none; }
+  .nav a { flex: none; display: flex; align-items: center; gap: 6px; text-decoration: none; color: var(--muted); font-size: 13px; padding: 4px 9px 4px 5px; border-radius: 999px; border: 1px solid transparent; transition: all .25s; }
+  .nav a i { font-style: normal; width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); border: 1px solid var(--line); font-size: 11.5px; font-weight: 700; color: var(--muted); transition: all .25s; }
+  .nav a.on { color: var(--ink); background: var(--soft); border-color: var(--line); }
+  .nav a.on i { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+  /* ---------- sections ---------- */
+  section { padding: 46px 0 8px; }
+  .head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
+  .num { flex: none; width: 44px; height: 44px; border-radius: 13px; background: var(--navy); color: #fff; font-weight: 700; font-size: 19px; display: grid; place-items: center; box-shadow: var(--shadow); }
+  .head h2 { margin: 0; font-size: 25px; line-height: 1.2; } .head p { margin: 4px 0 0; color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow); }
+  .card h3 { margin: 0 0 8px; font-size: 16px; }
+  ol.do, ul.do { margin: 0; padding-left: 22px; } ol.do li, ul.do li { margin: 7px 0; }
+  .tip { margin-top: 12px; border-radius: 12px; padding: 10px 14px; font-size: 14.5px; background: var(--warnbg); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); }
+  .tip.ok { background: var(--okbg); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+  .tip.err { background: var(--errbg); border-color: color-mix(in srgb, var(--err) 35%, transparent); }
+  /* a block is hidden until it is reached only when the script has said it will show it (class "anim" on the page) */
+  .reveal { transition: opacity .7s ease, transform .7s ease; }
+  .anim .reveal:not(.in) { opacity: 0; transform: translateY(22px); }
+
+  /* ---------- pipeline ---------- */
+  .pipe { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; position: relative; margin-top: 6px; }
+  .pipe::before { content: ""; position: absolute; left: 8%; right: 8%; top: 27px; height: 3px; background: var(--line); border-radius: 3px; }
+  .pipe::after { content: ""; position: absolute; left: 8%; top: 22px; width: 13px; height: 13px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue) 25%, transparent); animation: pipe 6s linear infinite; }
+  @keyframes pipe { 0% { left: 8%; opacity: 0; } 5% { opacity: 1; } 92% { opacity: 1; } 100% { left: calc(92% - 13px); opacity: 0; } }
+  .pstep { text-align: center; padding: 0 6px; position: relative; z-index: 1; }
+  .pstep .ic { width: 56px; height: 56px; margin: 0 auto 8px; border-radius: 50%; background: var(--card); border: 2px solid var(--navy); display: grid; place-items: center; animation: pic 6s infinite both; }
+  .pstep:nth-child(1) .ic { animation-delay: 0s; } .pstep:nth-child(2) .ic { animation-delay: 1s; } .pstep:nth-child(3) .ic { animation-delay: 2s; }
+  .pstep:nth-child(4) .ic { animation-delay: 3s; } .pstep:nth-child(5) .ic { animation-delay: 4s; } .pstep:nth-child(6) .ic { animation-delay: 5s; }
+  @keyframes pic { 0%, 12%, 100% { transform: scale(1); box-shadow: none; } 5% { transform: scale(1.13); box-shadow: 0 0 0 7px color-mix(in srgb, var(--blue) 22%, transparent); } }
+  .pstep svg { width: 26px; height: 26px; stroke: var(--navy); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-color-scheme: dark) { .pstep .ic { border-color: var(--blue); } .pstep svg { stroke: var(--blue); } .num { background: var(--navy2); } }
+  .pstep b { display: block; font-size: 14px; } .pstep span { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- mock form ---------- */
+  .mock { background: #f5f7fb; color: #1d2330; border: 1px solid #c9d1df; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); font-size: 13.5px; }
+  .mock .bar { background: #1F3864; color: #fff; padding: 8px 14px; font-weight: 600; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; }
+  .mock .bar small { opacity: .8; font-weight: 400; }
+  .mock .demo-bar { background: #9a3412; color: #fff; padding: 4px 14px; font-size: 12px; font-weight: 600; }
+  .mock fieldset { background: #fff; border: 1px solid #c9d1df; border-radius: 8px; margin: 12px; padding: 8px 12px 12px; }
+  .mock legend { font-weight: 600; color: #1F3864; padding: 0 6px; }
+  .mock .g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  .mock label { display: block; font-size: 11.5px; color: #44506a; margin-bottom: 2px; }
+  .mock .in { min-height: 27px; padding: 4px 8px; border: 1px solid #c9d1df; border-radius: 5px; background: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mock .in.now { border-color: #2f6fed; box-shadow: 0 0 0 3px rgba(47, 111, 237, .18); }
+  .mock .in.now::after { content: ""; display: inline-block; width: 1px; height: 14px; background: #1d2330; margin-left: 1px; vertical-align: -2px; animation: blink .8s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .mock .afm { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+  .mock .btn { display: inline-block; font-size: 12.5px; padding: 5px 11px; border-radius: 6px; border: 1px solid #1F3864; background: #fff; color: #1F3864; white-space: nowrap; }
+  .mock .btn.primary { background: #1F3864; color: #fff; }
+  .mock .btn.hit { animation: hit .9s ease 2; }
+  @keyframes hit { 0%, 100% { transform: none; box-shadow: none; } 50% { transform: scale(1.07); box-shadow: 0 0 0 6px rgba(47, 111, 237, .25); } }
+  .mock .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 0 12px 12px; }
+  .mock .toast { margin: 0 12px 12px; padding: 7px 12px; border-radius: 8px; background: #e6f5ea; color: #1b6e2e; font-weight: 600; opacity: 0; transform: translateY(6px); transition: all .4s; }
+  .mock .toast.show { opacity: 1; transform: none; }
+  .again { margin-top: 10px; font: inherit; font-size: 13px; color: var(--muted); background: none; border: 1px dashed var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+  .again:hover { color: var(--ink); border-color: var(--muted); }
+  table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.t th { text-align: left; font-size: 11.5px; color: #44506a; font-weight: 600; border-bottom: 1px solid #c9d1df; padding: 4px 6px; }
+  table.t td { border-bottom: 1px solid #edf0f5; padding: 5px 6px; vertical-align: middle; }
+  table.t .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pt { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+  .pt.external { background: #dbe8ff; color: #1d4ed8; } .pt.internal { background: #e7defa; color: #6d28d9; } .pt.application { background: #d6f3ea; color: #0f766e; } .pt.none { color: #9aa4b8; font-weight: 400; }
+  .mock.rows tbody tr { transition: all .45s; }
+  .anim .mock.rows:not(.in) tbody tr { opacity: 0; transform: translateX(-10px); }
+
+  /* ---------- simulator ---------- */
+  .sim { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .toggles { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+  .tg { font: inherit; font-size: 14px; cursor: pointer; border-radius: 999px; padding: 6px 13px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); display: inline-flex; gap: 7px; align-items: center; transition: all .2s; }
+  .tg::before { content: ""; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--muted); transition: all .2s; }
+  .tg[aria-pressed="true"] { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, var(--card)); }
+  .tg[aria-pressed="true"]::before { background: var(--blue); border-color: var(--blue); box-shadow: inset 0 0 0 2.5px var(--card); }
+  .clause { border-left: 4px solid var(--navy); background: var(--soft); border-radius: 0 10px 10px 0; padding: 10px 14px; font-family: Georgia, "Times New Roman", serif; font-size: 15px; }
+  .clause small { display: block; font-family: -apple-system, Arial, sans-serif; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+  .clause .line { transition: background .5s; border-radius: 4px; padding: 0 3px; margin: 0 -3px; }
+  .clause .line.flash { background: color-mix(in srgb, #ffd27a 60%, transparent); }
+  .clause .gone { color: var(--muted); font-style: italic; }
+  .annex tr.new td { animation: rowin .6s ease; }
+  @keyframes rowin { from { background: color-mix(in srgb, #ffd27a 55%, transparent); } to { background: transparent; } }
+  .annex tfoot td { font-weight: 700; border-top: 2px solid var(--line); border-bottom: 0; }
+  .sums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .sum { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; font-size: 12.5px; color: var(--muted); }
+  .sum b { display: block; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .eq { text-align: center; font-size: 13px; color: var(--muted); margin: 8px 0; }
+  .eq span { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--okbg); color: var(--ok); font-weight: 700; }
+  .ns { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .n { font: inherit; width: 36px; height: 32px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; font-weight: 600; }
+  .n:disabled { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
+  .n.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px; }
+  .m { border-radius: 7px; border: 1px solid var(--line); background: var(--soft); padding: 5px 2px; text-align: center; font-size: 10.5px; color: var(--muted); transition: all .35s; min-height: 46px; }
+  .m b { display: block; font-size: 11.5px; } .m.pay { background: var(--okbg); border-color: color-mix(in srgb, var(--ok) 45%, transparent); color: var(--ok); transform: translateY(-3px); }
+  .seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 13.5px; padding: 5px 12px; border: 0; background: var(--card); color: var(--ink); cursor: pointer; }
+  .seg button.on { background: var(--navy); color: #fff; }
+
+  /* ---------- VIES ---------- */
+  .vies { width: 100%; height: auto; display: block; margin-top: 10px; }
+  .vies .box { fill: var(--card); stroke: var(--line); stroke-width: 1.5; } .vies .tx { fill: var(--ink); font: 600 13px -apple-system, Arial, sans-serif; } .vies .sm { fill: var(--muted); font: 11px -apple-system, Arial, sans-serif; }
+  .vies .wire { stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 6; fill: none; }
+  .vies .go { fill: var(--blue); opacity: 0; animation: vgo 5s infinite both; } .vies .back { fill: #34a866; opacity: 0; animation: vback 5s infinite both; }
+  .vies .star { fill: #ffd27a; }
+  @keyframes vgo { 0%, 8% { transform: translateX(0); opacity: 0; } 12% { opacity: 1; } 40% { transform: translateX(176px); opacity: 1; } 44%, 100% { transform: translateX(176px); opacity: 0; } }
+  @keyframes vback { 0%, 50% { transform: translateX(0); opacity: 0; } 54% { opacity: 1; } 84% { transform: translateX(-176px); opacity: 1; } 88%, 100% { transform: translateX(-176px); opacity: 0; } }
+
+  /* ---------- signing date ---------- */
+  .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; position: relative; }
+  .day { border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); padding: 12px 10px; text-align: center; transition: all .35s; }
+  .day .d { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; } .day .w { font-size: 12.5px; color: var(--muted); }
+  .day .v { margin-top: 8px; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 4px 6px; }
+  .day.past .v { background: var(--warnbg); color: var(--warn); } .day.past.final .v { background: var(--errbg); color: var(--err); }
+  .day.good .v { background: var(--okbg); color: var(--ok); } .day.today { border-color: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 18%, transparent); }
+  .day.today::before { content: "▼"; display: block; color: var(--ok); font-size: 13px; animation: bob 1.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(5px); } }
+
+  /* ---------- lock ---------- */
+  .lockbox { display: flex; gap: 16px; align-items: center; }
+  .lock { width: 92px; flex: none; } .lock .body { fill: var(--navy); transition: fill .5s; } .lock .sh { fill: none; stroke: var(--navy); stroke-width: 9; stroke-linecap: round; transform-origin: 68px 52px; transition: transform .7s cubic-bezier(.3, 1.6, .5, 1), stroke .5s; }
+  .lock .hole { fill: #fff; } .lock.open .sh { transform: rotate(38deg) translateY(-6px); stroke: #34a866; } .lock.open .body { fill: #34a866; }
+  @media (prefers-color-scheme: dark) { .lock .body { fill: var(--navy2); } .lock .sh { stroke: var(--navy2); } }
+  .fakebtn { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 8px; border: 1.5px solid var(--navy); background: var(--card); color: var(--ink); cursor: pointer; }
+  .fakebtn:hover { background: var(--soft); }
+
+  /* ---------- draft and final ---------- */
+  .papers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .paper { background: #fff; color: #1d2330; border: 1px solid #c9d1df; border-radius: 6px 18px 6px 6px; padding: 16px 16px 46px; box-shadow: var(--shadow); position: relative; font-family: Georgia, "Times New Roman", serif; font-size: 13.5px; line-height: 1.5; }
+  .paper h4 { margin: 0 0 6px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; font-family: -apple-system, Arial, sans-serif; color: #1F3864; }
+  .paper .hole { background: #fff1c9; color: #8a5a00; border-radius: 4px; padding: 0 4px; font-weight: 700; animation: hole 1.6s ease-in-out infinite; }
+  @keyframes hole { 50% { background: #ffd27a; } }
+  .paper .stamp { position: absolute; right: 12px; bottom: 10px; border: 2.5px solid #1b7a3d; color: #1b7a3d; font: 800 12px -apple-system, Arial, sans-serif; letter-spacing: .08em; padding: 3px 9px; border-radius: 6px; transform: rotate(-9deg); transition: transform .5s cubic-bezier(.3, 1.8, .5, 1) .3s; }
+  .anim .reveal:not(.in) .paper .stamp { transform: rotate(-9deg) scale(0); }
+  .paper .water { position: absolute; right: 12px; bottom: 10px; color: #c9a44a; font: 800 12px -apple-system, Arial, sans-serif; letter-spacing: .08em; border: 2px dashed #c9a44a; padding: 3px 9px; border-radius: 6px; transform: rotate(-9deg); }
+  .fname { margin-top: 8px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  ul.x { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 22px; } ul.x li { break-inside: avoid; margin: 0 0 7px; padding-left: 24px; position: relative; font-size: 14.5px; }
+  ul.x li::before { content: "✕"; position: absolute; left: 0; top: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--errbg); color: var(--err); font-size: 10px; font-weight: 700; display: grid; place-items: center; margin-top: 3px; }
+
+  /* ---------- folder ---------- */
+  .tree { font-size: 14px; } .tree .f { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 10px; border: 1px solid transparent; }
+  .tree .f.top { font-weight: 600; } .tree .f.kid { margin-left: 22px; }
+  .tree .f.send { background: var(--okbg); border-color: color-mix(in srgb, var(--ok) 35%, transparent); animation: fly 4s ease-in-out infinite; }
+  .tree .f.send + .f.send { animation-delay: .35s; }
+  @keyframes fly { 0%, 55%, 100% { transform: none; } 70% { transform: translateX(14px); } }
+  .tree .f.keep { background: var(--soft); border-color: var(--line); }
+  .tree svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tag { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+  .tag.go { background: var(--ok); color: #fff; } @media (prefers-color-scheme: dark) { .tag.go { color: #0e1320; } }
+  .tag.no { background: var(--line); color: var(--ink); }
+
+  /* ---------- checklist and reference ---------- */
+  .check label { display: flex; gap: 11px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .check label:last-of-type { border-bottom: 0; } .check input { width: 19px; height: 19px; margin-top: 3px; accent-color: var(--ok); flex: none; }
+  .check input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 50%, transparent); }
+  .meter { height: 9px; border-radius: 9px; background: var(--soft); border: 1px solid var(--line); overflow: hidden; margin: 4px 0 8px; }
+  .meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #34a866, #2f6fed); transition: width .5s; }
+  .search { width: 100%; font: inherit; padding: 9px 13px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); margin-bottom: 12px; }
+  .ref h3 { margin: 18px 0 6px; font-size: 15px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .ref table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .ref td { border-bottom: 1px solid var(--line); padding: 7px 8px; vertical-align: top; } .ref td:first-child { width: 36%; font-weight: 600; }
+  .ref td:nth-child(2) { width: 27%; color: var(--muted); } .ref td.tipc { font-size: 13.5px; }
+  .ref .only { font-size: 11px; font-weight: 700; color: var(--warn); background: var(--warnbg); border-radius: 999px; padding: 0 7px; margin-left: 6px; white-space: nowrap; }
+  .msgs td:first-child { width: 46%; font-weight: 400; } .msgs td span.ui { white-space: normal; color: var(--err); font-weight: 600; }
+  footer { margin-top: 46px; padding: 22px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .two, .sim, .papers { grid-template-columns: 1fr; } .hero h1 { font-size: 27px; }
+    .pipe { grid-template-columns: repeat(3, 1fr); row-gap: 16px; } .pipe::before, .pipe::after { display: none; }
+    ul.x { columns: 1; } .months { grid-template-columns: repeat(6, 1fr); } .ref td:nth-child(2) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .pipe::after { display: none; }
+  }
+  @media print {
+    .nav, .again { display: none; } section { break-inside: avoid; }
+    .anim .reveal:not(.in), .anim .mock.rows:not(.in) tbody tr { opacity: 1; transform: none; } .anim .reveal:not(.in) .paper .stamp { transform: rotate(-9deg); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Σύμβαση παροχής υπηρεσιών πληροφορικής: οδηγός συμπλήρωσης</h1>
+      <p>Συμπληρώνετε μία φόρμα και παίρνετε τη σύμβαση στα ελληνικά και στα αγγλικά, σε Word και PDF, μαζί με το εσωτερικό φύλλο έγκρισης. Όλα μένουν στον υπολογιστή σας.</p>
+      <div class="chips">
+        <span class="chip demo"><b>Δοκιμή με φανταστικά στοιχεία</b><span>διπλό κλικ στο <code>2_form/start-demo.command</code> (macOS) ή <code>2_form/start-demo.bat</code> (Windows) · Linux: <code>npm run demo</code></span></span>
+        <span class="chip"><b>Η πραγματική φόρμα</b><span>διπλό κλικ στο <code>2_form/start.command</code> (macOS) ή <code>2_form/start.bat</code> (Windows) · Linux: <code>npm start</code></span></span>
+      </div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 760 320" role="img" aria-label="Η φόρμα συμπληρώνεται, περνά από ελέγχους και βγαίνουν τρία έγγραφα">
+      <rect class="s-card" x="20" y="30" width="250" height="262" rx="14"/>
+      <path class="s-bar" d="M20 44a14 14 0 0 1 14-14h222a14 14 0 0 1 14 14v20H20z"/>
+      <circle cx="40" cy="47" r="4" fill="#f28b82"/><circle cx="54" cy="47" r="4" fill="#fbcf6b"/><circle cx="68" cy="47" r="4" fill="#7ad39a"/>
+      <rect class="s-lab" x="40" y="80" width="70" height="6" rx="3"/><rect class="s-in" x="40" y="92" width="210" height="20" rx="5"/><rect class="s-type" style="--a:4%;--b:12%" x="48" y="99" width="150" height="6" rx="3"/>
+      <rect class="s-lab" x="40" y="122" width="54" height="6" rx="3"/><rect class="s-in" x="40" y="134" width="210" height="20" rx="5"/><rect class="s-type" style="--a:12%;--b:20%" x="48" y="141" width="110" height="6" rx="3"/>
+      <rect class="s-lab" x="40" y="164" width="86" height="6" rx="3"/><rect class="s-in" x="40" y="176" width="210" height="20" rx="5"/><rect class="s-type" style="--a:20%;--b:28%" x="48" y="183" width="176" height="6" rx="3"/>
+      <rect class="s-lab" x="40" y="206" width="62" height="6" rx="3"/><rect class="s-in" x="40" y="218" width="210" height="20" rx="5"/><rect class="s-type" style="--a:28%;--b:36%" x="48" y="225" width="90" height="6" rx="3"/>
+      <rect class="s-btn" x="40" y="252" width="116" height="26" rx="7"/><rect x="58" y="262" width="80" height="6" rx="3" fill="#fff" opacity=".9"/>
+      <path class="s-flow" d="M286 160H482"/>
+      <circle class="s-dot" cx="286" cy="160" r="7"/>
+      <circle class="s-node" style="--a:46%;--b:49%" cx="318" cy="160" r="17"/><path d="M310 160l6 6 10-12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="s-node" style="--a:50%;--b:53%" cx="384" cy="160" r="17"/><text class="s-nt" x="384" y="163.5">Word</text>
+      <circle class="s-node" style="--a:54%;--b:57%" cx="452" cy="160" r="17"/><text class="s-nt" x="452" y="163.5">PDF</text>
+      <text class="s-cap" x="318" y="196">έλεγχοι</text><text class="s-cap" x="384" y="196">έγγραφα</text><text class="s-cap" x="452" y="196">μετατροπή</text>
+      <g class="s-doc" style="--a:60%;--b:65%"><path class="s-sheet" d="M500 108h54l16 16v92h-70z"/><path class="s-fold" d="M554 108v16h16z"/><rect class="s-ln" x="510" y="138" width="50" height="5" rx="2.5"/><rect class="s-ln" x="510" y="150" width="42" height="5" rx="2.5"/><rect class="s-ln" x="510" y="162" width="48" height="5" rx="2.5"/><text class="s-tag" x="535" y="200">EL</text></g>
+      <g class="s-doc" style="--a:65%;--b:70%"><path class="s-sheet" d="M584 108h54l16 16v92h-70z"/><path class="s-fold" d="M638 108v16h16z"/><rect class="s-ln" x="594" y="138" width="50" height="5" rx="2.5"/><rect class="s-ln" x="594" y="150" width="42" height="5" rx="2.5"/><rect class="s-ln" x="594" y="162" width="48" height="5" rx="2.5"/><text class="s-tag" x="619" y="200">EN</text></g>
+      <g class="s-doc" style="--a:70%;--b:75%"><path class="s-sheet" d="M668 108h54l16 16v92h-70z" opacity=".88"/><path class="s-fold" d="M722 108v16h16z"/><rect class="s-ln" x="678" y="138" width="50" height="5" rx="2.5"/><rect class="s-ln" x="678" y="150" width="30" height="5" rx="2.5"/><rect x="694" y="184" width="18" height="14" rx="3" fill="#1F3864"/><path d="M698 184v-5a5 5 0 0 1 10 0v5" fill="none" stroke="#1F3864" stroke-width="2.4"/></g>
+      <text class="s-cap" x="535" y="236">ελληνικά</text><text class="s-cap" x="619" y="236">αγγλικά</text><text class="s-cap" x="703" y="236">εσωτερικό</text>
+      <circle class="s-ok" cx="619" cy="74" r="17"/><path class="s-ok" d="M611 74l6 6 10-12" style="fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>
+    </svg>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Βήματα">
+  <div class="wrap">
+    <a href="#how"><i>•</i>Πώς δουλεύει</a>
+    <a href="#s1"><i>1</i>Εκκίνηση</a>
+    <a href="#s2"><i>2</i>Πάροχος</a>
+    <a href="#s3"><i>3</i>Κατάλογος</a>
+    <a href="#s4"><i>4</i>Αμοιβή</a>
+    <a href="#s5"><i>5</i>Πελάτης</a>
+    <a href="#s6"><i>6</i>Ημερομηνίες</a>
+    <a href="#s7"><i>7</i>Πρότυπο</a>
+    <a href="#s8"><i>8</i>Σχέδιο, τελικό</a>
+    <a href="#s9"><i>9</i>Αποστολή</a>
+    <a href="#ref"><i>≡</i>Πεδία</a>
+  </div>
+</nav>
+
+<main class="wrap">
+<noscript><div class="tip" style="margin-top:20px">Η σελίδα διαβάζεται και χωρίς JavaScript. Ο πίνακας όλων των πεδίων, οι δοκιμές (υπηρεσίες και δόσεις, ημερομηνία υπογραφής) και οι κινήσεις χρειάζονται JavaScript: ενεργοποιήστε τη στον browser για αυτό το αρχείο.</div></noscript>
+
+<section id="how">
+  <div class="head reveal"><div class="num">•</div><div><h2>Πώς δουλεύει</h2><p>Έξι στάδια, πάντα με την ίδια σειρά. Αν ένα αποτύχει, κανένα αρχείο δεν φτάνει στον φάκελο των συμβάσεων.</p></div></div>
+  <div class="card reveal">
+    <div class="pipe">
+      <div class="pstep"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><b>Φόρμα</b><span>οι τιμές που δίνετε</span></div>
+      <div class="pstep"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><b>Έλεγχος τιμών</b><span>ΑΦΜ, IBAN, ποσά, ημερομηνίες</span></div>
+      <div class="pstep"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><b>Έγγραφα Word</b><span>ελληνικό, αγγλικό, φύλλο έγκρισης</span></div>
+      <div class="pstep"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M8.5 11l2 2 3-3.5"/></svg></div><b>Ανεξάρτητος έλεγχος</b><span>κάθε πρόταση, κάθε ποσό</span></div>
+      <div class="pstep"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 17v-5h1.5a1.5 1.5 0 0 1 0 3H9"/></svg></div><b>PDF</b><span>ένα για κάθε έγγραφο</span></div>
+      <div class="pstep"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 13l2 2 4-4"/></svg></div><b>Φάκελος σύμβασης</b><span>μόνο αν πέρασαν όλα</span></div>
+    </div>
+  </div>
+  <div class="two" style="margin-top:20px">
+    <div class="card reveal">
+      <h3>Τι θα συμπληρώσετε, και πόσο συχνά</h3>
+      <ul class="do">
+        <li><b>Μία φορά:</b> τα στοιχεία του παρόχου, τον κατάλογο υπηρεσιών και το πρότυπο της σύμβασης (όροι, SLA, δεδομένα).</li>
+        <li><b>Σε κάθε σύμβαση:</b> τον πελάτη, τις υπηρεσίες με τις ποσότητες, τον αριθμό και τις ημερομηνίες.</li>
+        <li><b>Ποτέ με το χέρι:</b> την αμοιβή, τον ΦΠΑ, την κατανομή και τις δόσεις. Υπολογίζονται από τις υπηρεσίες.</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>Δοκιμάστε πρώτα το demo</h3>
+      <p style="margin:0 0 8px">Το <code>2_form/start-demo.command</code> (στα Windows το <code>2_form/start-demo.bat</code>, σε Linux η εντολή <code>npm run demo</code>) ανοίγει την ίδια φόρμα με μια καφέ γραμμή <span class="ui part">DEMO · φανταστικά στοιχεία παρόχου και πελάτη</span> και φανταστικά στοιχεία: πάροχος ACME IT SERVICES L.P., πελάτης DEMO HOLDINGS S.A., κατάλογος και πρότυπο έτοιμα.</p>
+      <div class="tip ok">Στο demo μπορείτε να πατήσετε τα πάντα, και <b class="ui">Δημιουργία τελικού</b>. Το demo δουλεύει σε δικό του φάκελο: στοιχεία, κατάλογος και πρότυπο ξαναγίνονται από την αρχή σε κάθε εκκίνηση, και οι δοκιμαστικές συμβάσεις μένουν εκεί. Τα πραγματικά σας δεδομένα δεν διαβάζονται ούτε αλλάζουν.</div>
+    </div>
+  </div>
+</section>
+
+<section id="s1">
+  <div class="head reveal"><div class="num">1</div><div><h2>Εκκίνηση της φόρμας</h2><p>Η φόρμα είναι μια σελίδα στον browser σας. Τη σερβίρει ένα μικρό πρόγραμμα που τρέχει μόνο όσο τη χρειάζεστε.</p></div></div>
+  <div class="two">
+    <div class="card reveal">
+      <ol class="do">
+        <li>Κάντε διπλό κλικ στο <code>2_form/start.command</code> (macOS) ή στο <code>2_form/start.bat</code> (Windows). Σε Linux, ή από τερματικό σε κάθε σύστημα: <code>npm start</code> μέσα στον φάκελο του κιτ.</li>
+        <li>Ανοίγει ένα παράθυρο τερματικού και, αμέσως μετά, η φόρμα στον browser, στη διεύθυνση <code>http://127.0.0.1:8765/</code>.</li>
+        <li>Η φόρμα ξεκινά γεμάτη από το πρότυπο και προτείνει αριθμό σύμβασης και ημερομηνίες. Την πρώτη φορά τα στοιχεία παρόχου είναι κενά: το κιτ δεν περιέχει στοιχεία κανενός.</li>
+        <li>Για να τη σταματήσετε, κλείστε το παράθυρο του τερματικού.</li>
+      </ol>
+      <div class="tip ok">Ό,τι αποθηκεύετε (στοιχεία παρόχου, κατάλογος, πρότυπο, συμβάσεις) μένει σε δικό σας φάκελο στον υπολογιστή σας, έξω από τον φάκελο του κιτ. Η φόρμα γράφει ποιος είναι. Τι πρέπει να είναι εγκατεστημένο σε κάθε σύστημα το γράφει το <code>README.md</code>.</div>
+      <div class="tip">Η διεύθυνση απαντά μόνο στον δικό σας υπολογιστή. Αν ξεκινήσετε ξανά το πρόγραμμα, ανανεώστε τη σελίδα: η παλιά δείχνει <span class="ui">η φόρμα έληξε (ο server ξεκίνησε ξανά)· ανανεώστε τη σελίδα</span>.</div>
+    </div>
+    <div class="mock reveal">
+      <div class="bar"><span class="ui">Σύμβαση παροχής υπηρεσιών πληροφορικής</span><small>127.0.0.1:8765</small></div>
+      <div class="row" style="padding-top:12px">
+        <span class="btn primary ui">Νέα σύμβαση</span><span class="btn ui">Αποθήκευση ως πρότυπο</span><span class="btn ui">Αποθήκευση στοιχείων παρόχου</span><span class="btn ui">Φόρτωση από προηγούμενη σύμβαση…</span><span class="btn ui">Καθαρισμός στοιχείων πελάτη</span>
+      </div>
+      <fieldset><legend class="ui">Κατάλογος υπηρεσιών (αποθηκεύεται)</legend><span style="color:#6b7690">▸ οι υπηρεσίες που προσφέρετε, με την τιμή τους</span></fieldset>
+      <fieldset><legend class="ui">Σύμβαση</legend><span style="color:#6b7690">τρόπος πληρωμής, αριθμός, ημερομηνίες</span></fieldset>
+      <fieldset><legend class="ui">Πάροχος (αποθηκεύεται)</legend><span style="color:#6b7690">τα δικά σας στοιχεία</span></fieldset>
+      <fieldset><legend class="ui">Πελάτης</legend><span style="color:#6b7690">το μόνο που αλλάζει ολόκληρο σε κάθε σύμβαση</span></fieldset>
+      <div class="row"><span class="btn primary ui">Δημιουργία σχεδίου</span><span class="btn primary ui">Δημιουργία τελικού</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="head reveal"><div class="num">2</div><div><h2>Τα στοιχεία του παρόχου</h2><p>Τα δικά σας στοιχεία. Συμπληρώνονται μία φορά και μπαίνουν μόνα τους σε κάθε σύμβαση.</p></div></div>
+  <div class="two">
+    <div class="card reveal">
+      <ol class="do">
+        <li>Στην ενότητα <span class="ui">Πάροχος (αποθηκεύεται)</span> γράψτε το ΑΦΜ και πατήστε <b class="ui">Από VIES</b>: έρχονται η ελληνική επωνυμία και η έδρα.</li>
+        <li>Γράψτε την επωνυμία με λατινικούς χαρακτήρες, όπως θα φαίνεται στο προοίμιο και στο αγγλικό εξώφυλλο.</li>
+        <li>Συμπληρώστε με το χέρι ΔΟΥ και αριθμό ΓΕΜΗ, τον νόμιμο εκπρόσωπο και την ιδιότητά του.</li>
+        <li>Βάλτε τον υπεύθυνο επικοινωνίας, την τράπεζα και το IBAN.</li>
+        <li>Πατήστε <b class="ui">Αποθήκευση στοιχείων παρόχου</b>.</li>
+      </ol>
+      <div class="tip">Τα πεδία με δύο κουτιά θέλουν ελληνικό (αριστερά) και αγγλικό (δεξιά) κείμενο, π.χ. η ιδιότητα του εκπροσώπου. Αν λείπει το ένα, η φόρμα λέει <span class="ui">συμπληρώστε και το ελληνικό και το αγγλικό</span>.</div>
+      <button class="again" data-again="m-prov">↻ Δείτε ξανά τη συμπλήρωση</button>
+    </div>
+    <div class="mock reveal" id="m-prov" data-typing>
+      <div class="demo-bar">DEMO · φανταστικά στοιχεία</div>
+      <fieldset><legend class="ui">Πάροχος (αποθηκεύεται)</legend>
+        <div class="g">
+          <div><label class="ui">Επωνυμία (όπως στο προοίμιο)</label><div class="in" data-o="4" data-tw="ACME IT SERVICES L.P.">ACME IT SERVICES L.P.</div></div>
+          <div><label class="ui">Ελληνική επωνυμία όπως στο ΓΕΜΗ</label><div class="in" data-o="2" data-tw="ΑΚΜΗ ΠΛΗΡΟΦΟΡΙΚΗ ΕΕ" data-fast>ΑΚΜΗ ΠΛΗΡΟΦΟΡΙΚΗ ΕΕ</div></div>
+          <div><label class="ui">Έδρα (διεύθυνση)</label><div class="in" data-o="3" data-tw="Οδός Δοκιμής 1, 10000 Αθήνα" data-fast>Οδός Δοκιμής 1, 10000 Αθήνα</div></div>
+          <div><label class="ui">ΑΦΜ</label><div class="afm"><div class="in" data-o="1" data-tw="123456783">123456783</div><span class="btn ui" data-hit>Από VIES</span></div></div>
+          <div><label class="ui">ΔΟΥ</label><div class="in" data-o="5" data-tw="Α Δοκιμής">Α Δοκιμής</div></div>
+          <div><label class="ui">Αρ. ΓΕΜΗ</label><div class="in" data-o="6" data-tw="100000001000">100000001000</div></div>
+          <div style="grid-column:1/-1"><label class="ui">Νόμιμος εκπρόσωπος: ιδιότητα</label><div class="g"><div class="in" data-o="7" data-tw="Διαχειριστής">Διαχειριστής</div><div class="in" data-o="8" data-tw="Managing Partner">Managing Partner</div></div></div>
+          <div><label class="ui">Τράπεζα (5.4)</label><div class="in" data-o="9" data-tw="Δοκιμαστική Τράπεζα">Δοκιμαστική Τράπεζα</div></div>
+          <div><label class="ui">IBAN (5.4)</label><div class="in" data-o="10" data-tw="GR16 0110 1250 0000 0001 2300 695">GR16 0110 1250 0000 0001 2300 695</div></div>
+        </div>
+      </fieldset>
+      <div class="row"><span class="btn ui" data-hit>Αποθήκευση στοιχείων παρόχου</span></div>
+      <div class="toast ui">Τα στοιχεία του παρόχου αποθηκεύτηκαν.</div>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="head reveal"><div class="num">3</div><div><h2>Ο κατάλογος υπηρεσιών</h2><p>Ο τιμοκατάλογός σας. Από εδώ διαλέγετε υπηρεσίες σε κάθε σύμβαση.</p></div></div>
+  <div class="two">
+    <div class="card reveal">
+      <ol class="do">
+        <li>Ανοίξτε το <span class="ui">Κατάλογος υπηρεσιών (αποθηκεύεται)</span>, στην κορυφή της φόρμας.</li>
+        <li>Με το <b class="ui">+ Νέα υπηρεσία</b> προσθέστε γραμμή: όνομα στα ελληνικά και στα αγγλικά, κατηγορία, μονάδα και καθαρή τιμή ανά μονάδα (χωρίς ΦΠΑ).</li>
+        <li>Κατηγορίες είναι οι τρεις του Άρθρου 2: <span class="ui">Φιλοξενία (hosting)</span>, <span class="ui">Αξιολόγηση ασφάλειας</span>, <span class="ui">Συμβουλευτικές υπηρεσίες</span>.</li>
+        <li>Μονάδες: μήνας (έως 12), ώρα, έτος (μόνο 1), εφάπαξ.</li>
+        <li>Πατήστε <b class="ui">Αποθήκευση καταλόγου</b>. Μία λάθος γραμμή και δεν αποθηκεύεται τίποτα.</li>
+      </ol>
+      <div class="tip ok"><b>Δοκιμή παρείσδυσης:</b> κάθε είδος είναι δική του γραμμή με δική του τιμή, στην κατηγορία «Αξιολόγηση ασφάλειας». Το είδος μπαίνει στη στήλη <span class="ui">Δοκιμή παρείσδυσης</span>: <span class="pt external">εξωτερική</span> <span class="pt internal">εσωτερική</span> <span class="pt application">εφαρμογής</span></div>
+      <div class="tip">Οι αλλαγές στον κατάλογο δεν πειράζουν συμβάσεις που έχουν ήδη γίνει.</div>
+    </div>
+    <div class="mock rows reveal">
+      <div class="demo-bar">DEMO · ο κατάλογος του παραδείγματος</div>
+      <fieldset><legend class="ui">Κατάλογος υπηρεσιών (αποθηκεύεται)</legend>
+        <table class="t"><thead><tr><th class="ui">Όνομα (ελληνικά)</th><th class="ui">Κατηγορία</th><th class="ui">Μονάδα</th><th class="ui">Δοκιμή παρείσδυσης</th><th class="r ui">Τιμή μονάδας (€)</th></tr></thead>
+        <tbody>
+          <tr style="transition-delay:.05s"><td>Φιλοξενία εφαρμογών και ERP</td><td>Φιλοξενία</td><td>μήνας</td><td><span class="pt none">–</span></td><td class="r">1.250,00</td></tr>
+          <tr style="transition-delay:.15s"><td>Αντίγραφα ασφαλείας εκτός έδρας</td><td>Φιλοξενία</td><td>έτος</td><td><span class="pt none">–</span></td><td class="r">5.000,00</td></tr>
+          <tr style="transition-delay:.25s"><td>Δοκιμή παρείσδυσης εξωτερική</td><td>Ασφάλεια</td><td>εφάπαξ</td><td><span class="pt external">εξωτερική</span></td><td class="r">6.000,00</td></tr>
+          <tr style="transition-delay:.35s"><td>Δοκιμή παρείσδυσης εσωτερική</td><td>Ασφάλεια</td><td>εφάπαξ</td><td><span class="pt internal">εσωτερική</span></td><td class="r">7.500,00</td></tr>
+          <tr style="transition-delay:.45s"><td>Δοκιμή παρείσδυσης εφαρμογής</td><td>Ασφάλεια</td><td>εφάπαξ</td><td><span class="pt application">εφαρμογής</span></td><td class="r">9.000,00</td></tr>
+          <tr style="transition-delay:.55s"><td>Αξιολόγηση ευπαθειών</td><td>Ασφάλεια</td><td>έτος</td><td><span class="pt none">–</span></td><td class="r">8.500,00</td></tr>
+          <tr style="transition-delay:.65s"><td>Συμβουλευτικές υπηρεσίες</td><td>Συμβουλευτικές</td><td>ώρα</td><td><span class="pt none">–</span></td><td class="r">250,00</td></tr>
+        </tbody></table>
+      </fieldset>
+      <div class="row"><span class="btn ui">+ Νέα υπηρεσία</span><span class="btn primary ui">Αποθήκευση καταλόγου</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="head reveal"><div class="num">4</div><div><h2>Υπηρεσίες, αμοιβή και δόσεις</h2><p>Διαλέγετε υπηρεσίες από τον κατάλογο. Η αμοιβή, η κατανομή και το Άρθρο 2.2 βγαίνουν από αυτές.</p></div></div>
+  <div class="two">
+    <div class="card reveal">
+      <ol class="do">
+        <li>Στην ενότητα <span class="ui">Αμοιβή και πληρωμή</span> ανοίξτε τη λίστα <span class="ui">+ Προσθήκη υπηρεσίας από τον κατάλογο…</span> και διαλέξτε.</li>
+        <li>Η τιμή έρχεται από τον κατάλογο. Αλλάζει για τη συγκεκριμένη σύμβαση, όπως και η ποσότητα. Τιμή διαφορετική από τον κατάλογο σημειώνεται.</li>
+        <li>Το κουτί κάτω από τις γραμμές δείχνει αμέσως <span class="ui">Ετήσια αμοιβή (5.1)</span>, <span class="ui">ΦΠΑ</span>, <span class="ui">Σύνολο με ΦΠΑ</span> και τα ποσά ανά κατηγορία.</li>
+        <li>Στην ενότητα <span class="ui">Σύμβαση</span> διαλέξτε <span class="ui">Τρόπος πληρωμής</span>: <span class="ui">Μηνιαίες δόσεις</span> ή <span class="ui">Εφάπαξ (ένα τιμολόγιο)</span>.</li>
+      </ol>
+      <div class="tip ok"><b>Ό,τι χρεώνει το Παράρτημα 4 είναι ό,τι υπόσχεται η 2.2.</b> Το Άρθρο 2.2 αναφέρει μόνο τα είδη δοκιμής παρείσδυσης που έχουν οι γραμμές της σύμβασης. Δοκιμάστε το δίπλα.</div>
+      <div class="tip">Κάθε μία από τις τρεις κατηγορίες θέλει τουλάχιστον μία υπηρεσία: το Άρθρο 2 τις περιγράφει και τις τρεις. Στο σχέδιο είναι προειδοποίηση, στο τελικό απόρριψη.</div>
+    </div>
+    <div class="card reveal">
+      <h3>Δοκιμάστε: ποιες δοκιμές παρείσδυσης έχει η σύμβαση;</h3>
+      <div class="toggles" id="toggles"></div>
+      <div class="clause" aria-live="polite"><small>Άρθρο 2.2 · ελληνικό και αγγλικό κείμενο</small><div class="line" id="c-el"></div><div class="line" id="c-en"></div></div>
+      <div class="eq"><span>=</span> τα ίδια είδη στο Παράρτημα 4</div>
+      <table class="t annex"><thead><tr><th>Υπηρεσία</th><th>Ποσότητα</th><th class="r">Τιμή μονάδας (€)</th><th class="r">Ποσό (€)</th></tr></thead><tbody id="annex"></tbody><tfoot><tr><td colspan="3">Σύνολο</td><td class="r" id="a-total"></td></tr></tfoot></table>
+      <div class="sums"><div class="sum">Ετήσια αμοιβή (5.1)<b id="s-net"></b></div><div class="sum">ΦΠΑ 24%<b id="s-vat"></b></div><div class="sum">Σύνολο με ΦΠΑ<b id="s-tot"></b></div></div>
+    </div>
+  </div>
+  <div class="card reveal" style="margin-top:20px">
+    <h3>Δόσεις που βγαίνουν ίσες στο λεπτό</h3>
+    <p style="margin:0 0 6px">Η φόρμα δέχεται μόνο αριθμό δόσεων που μοιράζει ακριβώς και την αμοιβή και τον ΦΠΑ. Τους δείχνει στη γραμμή <span class="ui part">Ισόποσες δόσεις που βγαίνουν ακριβείς στο λεπτό</span>. Αλλιώς: <span class="ui part">οι δόσεις δεν βγαίνουν ίσες στο λεπτό</span>.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+      <div class="seg" id="mode"><button data-m="inst" class="on">Μηνιαίες δόσεις</button><button data-m="lump">Εφάπαξ (ένα τιμολόγιο)</button></div>
+      <div class="ns" id="ns" aria-label="Αριθμός δόσεων"></div>
+    </div>
+    <div class="months" id="months"></div>
+    <p id="inst-text" style="margin:10px 0 0;color:var(--muted);font-size:14.5px"></p>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="head reveal"><div class="num">5</div><div><h2>Ο πελάτης</h2><p>Τα μόνα στοιχεία που γράφετε από την αρχή σε κάθε σύμβαση.</p></div></div>
+  <div class="two">
+    <div class="card reveal">
+      <ol class="do">
+        <li>Γράψτε το ΑΦΜ του πελάτη και πατήστε <b class="ui">Από VIES</b>. Έρχονται επωνυμία και διεύθυνση από το μητρώο ΦΠΑ της ΕΕ.</li>
+        <li>Ελέγξτε τα. Η επωνυμία γράφεται ίδια στο ελληνικό και στο αγγλικό κείμενο.</li>
+        <li>Συμπληρώστε με το χέρι ΔΟΥ, αριθμό ΓΕΜΗ, email, νόμιμο εκπρόσωπο και ιδιότητα.</li>
+        <li>Βάλτε τον υπεύθυνο επικοινωνίας (4.3), το email παραλαβής τιμολογίων (5.8) και την επαφή έκτακτης ανάγκης (Παράρτημα 2).</li>
+      </ol>
+      <svg class="vies" viewBox="0 0 420 120" role="img" aria-label="Στο VIES στέλνεται μόνο το ΑΦΜ και επιστρέφουν επωνυμία και διεύθυνση">
+        <rect class="box" x="6" y="30" width="118" height="60" rx="12"/><text class="tx" x="65" y="57" text-anchor="middle">Η φόρμα σας</text><text class="sm" x="65" y="75" text-anchor="middle">μόνο το ΑΦΜ →</text>
+        <path class="wire" d="M124 50H300M300 72H124"/>
+        <circle class="go" cx="124" cy="50" r="6"/><circle class="back" cx="300" cy="72" r="6"/>
+        <rect class="box" x="300" y="30" width="114" height="60" rx="12"/><text class="tx" x="357" y="57" text-anchor="middle">VIES · ΕΕ</text><text class="sm" x="357" y="75" text-anchor="middle">← επωνυμία, έδρα</text>
+        <g class="star"><circle cx="337" cy="20" r="2.2"/><circle cx="347" cy="15" r="2.2"/><circle cx="357" cy="13" r="2.2"/><circle cx="367" cy="15" r="2.2"/><circle cx="377" cy="20" r="2.2"/></g>
+      </svg>
+      <div class="tip">Στέλνεται μόνο το ΑΦΜ και δεν χρειάζονται κωδικοί. Αν το ΑΦΜ έχει λάθος ψηφίο, η φόρμα λέει <span class="ui">μη έγκυρο ΑΦΜ (9 ψηφία με σωστό ψηφίο ελέγχου)</span> χωρίς να ρωτήσει το VIES.</div>
+      <button class="again" data-again="m-cli">↻ Δείτε ξανά τη συμπλήρωση</button>
+    </div>
+    <div class="mock reveal" id="m-cli" data-typing>
+      <div class="demo-bar">DEMO · φανταστικά στοιχεία</div>
+      <fieldset><legend class="ui">Πελάτης</legend>
+        <div class="g">
+          <div><label class="ui">Επωνυμία (ίδια σε ελληνικό και αγγλικό)</label><div class="in" data-o="2" data-tw="DEMO HOLDINGS S.A." data-fast>DEMO HOLDINGS S.A.</div></div>
+          <div><label class="ui">Έδρα (διεύθυνση)</label><div class="in" data-o="3" data-tw="Οδός Πελάτη 2, 11111 Αθήνα" data-fast>Οδός Πελάτη 2, 11111 Αθήνα</div></div>
+          <div><label class="ui">ΑΦΜ</label><div class="afm"><div class="in" data-o="1" data-tw="987654324">987654324</div><span class="btn ui" data-hit>Από VIES</span></div></div>
+          <div><label class="ui">ΔΟΥ</label><div class="in" data-o="4" data-tw="Β Δοκιμής">Β Δοκιμής</div></div>
+          <div><label class="ui">Αρ. ΓΕΜΗ</label><div class="in" data-o="5" data-tw="200000002000">200000002000</div></div>
+          <div><label class="ui">Νόμιμος εκπρόσωπος: ονοματεπώνυμο</label><div class="in" data-o="6" data-tw="Πελάτης Εκπρόσωπος">Πελάτης Εκπρόσωπος</div></div>
+          <div style="grid-column:1/-1"><label class="ui">Νόμιμος εκπρόσωπος: ιδιότητα</label><div class="g"><div class="in" data-o="7" data-tw="Διευθύνων Σύμβουλος">Διευθύνων Σύμβουλος</div><div class="in" data-o="8" data-tw="Chief Executive Officer">Chief Executive Officer</div></div></div>
+          <div><label class="ui">Email παραλαβής τιμολογίων (5.8)</label><div class="in" data-o="9" data-tw="invoices@demo.example">invoices@demo.example</div></div>
+          <div><label class="ui">Επαφή έκτακτης ανάγκης (Παράρτημα 2): όνομα</label><div class="in" data-o="10" data-tw="Βάρδια Πελάτη">Βάρδια Πελάτη</div></div>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="head reveal"><div class="num">6</div><div><h2>Αριθμός και ημερομηνίες</h2><p>Η φόρμα τα προτείνει. Εσείς ελέγχετε ότι ταιριάζουν με την ημέρα που δίνετε τη σύμβαση.</p></div></div>
+  <div class="two">
+    <div class="card reveal">
+      <ul class="do">
+        <li><span class="ui">Αριθμός σύμβασης (για το τελικό)</span>: προτείνεται ο επόμενος της χρονιάς, π.χ. <code>2026-001</code>. Ίδιος αριθμός με άλλον πελάτη απορρίπτεται στο τελικό: <span class="ui part">χρησιμοποιείται ήδη για άλλον πελάτη</span>. Ο έλεγχος κοιτάζει τις συμβάσεις που έχετε φτιάξει με τη φόρμα· αν κάποια δεν διαβάζεται, θα δείτε προειδοποίηση.</li>
+        <li><span class="ui">Ημερομηνία υπογραφής (η ημέρα που η σύμβαση δίνεται για υπογραφή)</span>: η φόρμα βάζει τη σημερινή, και όταν φορτώνετε προηγούμενη σύμβαση.</li>
+        <li><span class="ui">Ημερομηνία Έναρξης (Άρθρο 6.1)</span>: προτείνεται η 1η του επόμενου μήνα. Από αυτήν μετρούν οι 12 μήνες και οι ημερομηνίες των δόσεων.</li>
+        <li><span class="ui">Τόπος υπογραφής (με το άρθρο: «Στην Αθήνα» / «In Athens»)</span>.</li>
+      </ul>
+      <div class="tip">Αν η φόρμα έμεινε ανοιχτή από χθες, ελέγξτε την ημερομηνία υπογραφής πριν από το τελικό.</div>
+    </div>
+    <div class="card reveal">
+      <h3>Ημερομηνία υπογραφής: τι δέχεται η φόρμα</h3>
+      <div class="seg" id="kind"><button data-k="draft" class="on">Σχέδιο</button><button data-k="final">Τελικό</button></div>
+      <div class="days" id="days"></div>
+      <p id="day-text" style="margin:12px 0 0;font-size:14.5px;color:var(--muted)"></p>
+    </div>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="head reveal"><div class="num">7</div><div><h2>Όροι, SLA και δεδομένα: το πρότυπο</h2><p>Όσα μένουν ίδια από σύμβαση σε σύμβαση. Τα ελέγχετε μία φορά και τα αποθηκεύετε ως πρότυπο.</p></div></div>
+  <div class="two">
+    <div class="card reveal">
+      <ol class="do">
+        <li>Περάστε τις ενότητες <span class="ui">Υπηρεσίες (Άρθρο 2)</span>, <span class="ui">Προθεσμίες και όροι</span>, <span class="ui">Επίπεδα εξυπηρέτησης (Παράρτημα 1)</span> και <span class="ui">Προσωπικά δεδομένα (Παράρτημα 3)</span>.</li>
+        <li>Διορθώστε ό,τι δεν ισχύει για εσάς: συστήματα που φιλοξενούνται, πόροι, τοποθεσία δεδομένων, υπεργολάβοι, ωριαία χρέωση.</li>
+        <li>Πατήστε <b class="ui">Αποθήκευση ως πρότυπο</b>. Κάθε νέα σύμβαση ξεκινά από αυτές τις τιμές.</li>
+      </ol>
+      <div class="tip">Το πρότυπο δεν κρατά ποτέ πελάτη, πάροχο, αριθμό ή ημερομηνίες. Η ενότητα <span class="ui">Εσωτερικά (μόνο στο φύλλο έγκρισης)</span> δεν μπαίνει στη σύμβαση.</div>
+    </div>
+    <div class="card reveal">
+      <h3>Το πρώτο πρότυπο κλειδώνει το τελικό</h3>
+      <div class="lockbox">
+        <svg class="lock" id="lock" viewBox="0 0 100 120" aria-hidden="true"><path class="sh" d="M32 56V38a18 18 0 0 1 36 0v18"/><rect class="body" x="18" y="52" width="64" height="54" rx="12"/><circle class="hole" cx="50" cy="74" r="7"/><rect class="hole" x="46.5" y="76" width="7" height="16" rx="3"/></svg>
+        <div>
+          <p style="margin:0 0 10px" id="lock-text">Το κιτ ξεκινά με ενδεικτικές τιμές. Όσο δεν έχετε αποθηκεύσει δικό σας πρότυπο, το τελικό δεν δημιουργείται. Η φόρμα απαντά: <span class="ui part">Ελέγξτε τα πεδία και πατήστε «Αποθήκευση ως πρότυπο» πριν από το τελικό.</span></p>
+          <button class="fakebtn" id="lock-btn">Αποθήκευση ως πρότυπο</button>
+        </div>
+      </div>
+      <div class="tip ok" id="lock-ok" style="display:none"><span class="ui">Το πρότυπο αποθηκεύτηκε. Κάθε νέα σύμβαση ξεκινά από αυτό.</span> Το τελικό ξεκλείδωσε.</div>
+    </div>
+  </div>
+</section>
+
+<section id="s8">
+  <div class="head reveal"><div class="num">8</div><div><h2>Σχέδιο πρώτα, τελικό μετά</h2><p>Το σχέδιο βγαίνει και με κενά πεδία, αρκεί οι υπηρεσίες και τα ποσά να είναι σωστά. Το τελικό βγαίνει μόνο όταν δεν λείπει τίποτα.</p></div></div>
+  <div class="papers reveal">
+    <div>
+      <div class="paper"><h4>Σχέδιο</h4>της εταιρείας «<span class="hole">[επωνυμία Πελάτη]</span>», με έδρα <span class="hole">[διεύθυνση]</span>, ΑΦΜ <span class="hole">[●]</span>…<br><br>5.1 Η ετήσια αμοιβή … ορίζεται σε 50.000,00 €, πλέον ΦΠΑ 24%…<span class="water">ΣΧΕΔΙΟ</span></div>
+      <div class="fname"><b class="ui">Δημιουργία σχεδίου</b> → φάκελος <code id="fn-d"></code></div>
+    </div>
+    <div>
+      <div class="paper"><h4>Τελικό</h4>της εταιρείας «DEMO HOLDINGS S.A.», με έδρα Οδός Πελάτη 2, 11111 Αθήνα, ΑΦΜ 987654324…<br><br>5.1 Η ετήσια αμοιβή … ορίζεται σε 50.000,00 €, πλέον ΦΠΑ 24%…<span class="stamp">ΠΛΗΡΕΣ</span></div>
+      <div class="fname"><b class="ui">Δημιουργία τελικού</b> → φάκελος <code id="fn-f"></code></div>
+    </div>
+  </div>
+  <div class="two" style="margin-top:20px">
+    <div class="card reveal">
+      <h3>Πώς δουλεύετε</h3>
+      <ol class="do">
+        <li>Πατήστε <b class="ui">Δημιουργία σχεδίου</b>. Σε λίγα δευτερόλεπτα έχουν γίνει οι έλεγχοι, τα Word και τα PDF.</li>
+        <li>Με το <b class="ui">Άνοιγμα φακέλου</b> ανοίξτε τα PDF και διαβάστε τα. Ό,τι έμεινε κενό φαίνεται ως [●].</li>
+        <li>Διορθώστε στη φόρμα και ξαναφτιάξτε το σχέδιο όσες φορές χρειάζεται.</li>
+        <li>Όταν είναι όλα σωστά, πατήστε <b class="ui">Δημιουργία τελικού</b>.</li>
+      </ol>
+      <div class="tip">Μόνο μία δημιουργία τρέχει κάθε φορά, και για το demo μαζί. Αν την ίδια ώρα φτιάχνει σύμβαση άλλο παράθυρο (π.χ. το demo), θα δείτε <span class="ui part">τρέχει ήδη άλλη δημιουργία σύμβασης</span>. Δοκιμάστε ξανά σε λίγο.</div>
+    </div>
+    <div class="card reveal">
+      <h3>Τι σταματά το τελικό</h3>
+      <ul class="x">
+        <li>Κενό υποχρεωτικό πεδίο: <span class="ui">υποχρεωτικό για το τελικό κείμενο</span></li>
+        <li>Πρότυπο που δεν έχετε αποθηκεύσει ακόμα (ενδεικτικές τιμές του κιτ)</li>
+        <li>Ημερομηνία υπογραφής που έχει περάσει</li>
+        <li>Κατηγορία του Άρθρου 2 χωρίς υπηρεσία</li>
+        <li>Γραμμή δοκιμής παρείσδυσης χωρίς είδος</li>
+        <li>Ώρες της 2.3 διαφορετικές από τις ώρες του Παραρτήματος 4</li>
+        <li>Αριθμός σύμβασης άλλου πελάτη</li>
+        <li>Δόσεις που δεν βγαίνουν ίσες στο λεπτό</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s9">
+  <div class="head reveal"><div class="num">9</div><div><h2>Ο φάκελος της σύμβασης: τι στέλνετε</h2><p>Κάθε δημιουργία φτιάχνει έναν φάκελο με όνομα ημερομηνία υπογραφής και πελάτη.</p></div></div>
+  <div class="two">
+    <div class="card reveal tree">
+      <div class="f top"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="mono" id="fn-t"></span><span></span></div>
+      <div class="f kid send"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span class="mono"><span class="ui">services-agreement-el</span>.docx / .pdf</span><span class="tag go">Στέλνεται</span></div>
+      <div class="f kid send"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span class="mono"><span class="ui">services-agreement-en</span>.docx / .pdf</span><span class="tag go">Στέλνεται</span></div>
+      <div class="f kid keep"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="mono"><span class="ui">approval-sheet-internal</span>.docx / .pdf</span><span class="tag no">Εσωτερικό</span></div>
+      <div class="f kid keep"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="mono"><span class="ui">_internal</span>/ τιμές, κείμενο πηγής, αρχείο ελέγχων</span><span class="tag no">Εσωτερικό</span></div>
+    </div>
+    <div class="card reveal">
+      <ul class="do">
+        <li><b>Στέλνετε και υπογράφονται και τα δύο κείμενα</b>, ελληνικό και αγγλικό. Σε περίπτωση διαφοράς υπερισχύει το ελληνικό (12.7).</li>
+        <li><b>Το φύλλο έγκρισης δεν αποστέλλεται.</b> Έχει την τεκμηρίωση τιμής, την κατανομή και το πρόγραμμα τιμολόγησης για εσωτερική χρήση.</li>
+        <li><b>Ο φάκελος <code>_internal</code> δεν αποστέλλεται.</b> Από εκεί η φόρμα ξαναφορτώνει τη σύμβαση με το <span class="ui">Φόρτωση από προηγούμενη σύμβαση…</span></li>
+      </ul>
+      <div class="tip err">Ο φάκελος των συμβάσεων δεν έχει αντίγραφο ασφαλείας και δεν συγχρονίζεται πουθενά. Φυλάξτε τις υπογεγραμμένες συμβάσεις και στα έγγραφα της εταιρείας.</div>
+    </div>
+  </div>
+  <div class="card reveal check" style="margin-top:20px">
+    <h3>Πριν από την πρώτη πραγματική σύμβαση</h3>
+    <div class="meter"><i id="meter"></i></div>
+    <label><input type="checkbox" data-c="1"><span>Τα στοιχεία του παρόχου είναι πλήρη, μαζί με αριθμό ΓΕΜΗ και ιδιότητα εκπροσώπου, και αποθηκευμένα.</span></label>
+    <label><input type="checkbox" data-c="2"><span>Ο κατάλογος έχει τις δικές σας υπηρεσίες και τιμές, και μία γραμμή για κάθε είδος δοκιμής παρείσδυσης που προσφέρετε.</span></label>
+    <label><input type="checkbox" data-c="3"><span>Το πρότυπο έχει τους δικούς σας όρους (πόροι, τοποθεσία δεδομένων, υπεργολάβοι, ωριαία χρέωση) και είναι αποθηκευμένο.</span></label>
+    <label><input type="checkbox" data-c="4"><span>Έχετε φτιάξει ένα σχέδιο και το έχετε διαβάσει ολόκληρο, και στις δύο γλώσσες.</span></label>
+    <label><input type="checkbox" data-c="5"><span>Ξέρετε πού θα φυλάξετε το αντίγραφο της υπογεγραμμένης σύμβασης.</span></label>
+  </div>
+</section>
+
+<section id="ref">
+  <div class="head reveal"><div class="num">≡</div><div><h2>Όλα τα πεδία της φόρμας</h2><p>Με τη σειρά που εμφανίζονται, ένα παράδειγμα από το demo και τι να προσέξετε.</p></div></div>
+  <div class="card reveal ref">
+    <input class="search" id="q" type="search" placeholder="Αναζήτηση πεδίου, π.χ. IBAN, δόσεις, SLA…" aria-label="Αναζήτηση πεδίου">
+    <div id="fields"></div>
+  </div>
+  <div class="card reveal ref msgs" style="margin-top:20px">
+    <h3 style="margin-top:0">Μηνύματα που θα συναντήσετε</h3>
+    <table>
+      <tr><td><span class="ui">οι αριθμοί στο ελληνικό και στο αγγλικό πρέπει να είναι ίδιοι</span></td><td class="tipc">Ένα πεδίο με δύο κουτιά έχει διαφορετικό αριθμό σε κάθε γλώσσα, π.χ. «2 ιστότοποι» και «3 websites».</td></tr>
+      <tr><td><span class="ui part">αριθμός με τελεία ή κόμμα ανάμεσα σε ψηφία</span></td><td class="tipc">Σε πεδίο κειμένου γράψτε τον αριθμό χωρίς διαχωριστικά ή με κενό. Τα ποσά έχουν δικά τους πεδία.</td></tr>
+      <tr><td><span class="ui">περιέχει διεύθυνση web ή λέξη που δεν επιτρέπεται στη σύμβαση</span></td><td class="tipc">Αφαιρέστε τη διεύθυνση (http, www) ή τη λέξη από το πεδίο.</td></tr>
+      <tr><td><span class="ui">μη έγκυρο IBAN</span></td><td class="tipc">Λείπει ή περισσεύει ψηφίο. Το ελληνικό IBAN έχει 27 χαρακτήρες.</td></tr>
+      <tr><td><span class="ui part">με λατινικούς χαρακτήρες</span></td><td class="tipc">Η επωνυμία του παρόχου στο προοίμιο γράφεται με λατινικά γράμματα: τη δείχνει και το αγγλικό εξώφυλλο.</td></tr>
+      <tr><td><span class="ui part">ορίστε το είδος της δοκιμής παρείσδυσης (εξωτερική, εσωτερική ή εφαρμογής)</span></td><td class="tipc">Μια γραμμή της κατηγορίας «Αξιολόγηση ασφάλειας» λέγεται δοκιμή παρείσδυσης αλλά δεν έχει είδος. Ορίστε το πάνω στη γραμμή, στη στήλη «Κατηγορία».</td></tr>
+      <tr><td><span class="ui part">το όνομα αναφέρει δοκιμή παρείσδυσης, αλλά η γραμμή δεν είναι στην κατηγορία</span> …</td><td class="tipc">Μόνο προειδοποίηση. Γραμμή άλλης κατηγορίας (π.χ. συμβουλευτική για την έκθεση της δοκιμής) αναφέρει δοκιμή παρείσδυσης· η 2.2 δεν θα την αναφέρει. Αν η γραμμή είναι η ίδια η δοκιμή, βάλτε τη στην «Αξιολόγηση ασφάλειας» με το είδος της.</td></tr>
+      <tr><td><span class="ui part">το όνομα λέει</span> … <span class="ui part">ενώ το είδος της γραμμής είναι</span> …</td><td class="tipc">Το όνομα της υπηρεσίας και το είδος της δεν συμφωνούν. Διαλέξτε τη σωστή υπηρεσία από τον κατάλογο.</td></tr>
+      <tr><td><span class="ui">Η μετατροπή σε PDF απέτυχε (LibreOffice)</span></td><td class="tipc">Κλείστε το LibreOffice αν είναι ανοιχτό και δοκιμάστε ξανά.</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div>Τα παραδείγματα αυτής της σελίδας είναι φανταστικά: ACME IT SERVICES L.P., DEMO HOLDINGS S.A. και οι αριθμοί τους δεν ανήκουν σε κανέναν.</div>
+  <div>Η σελίδα είναι ένα αρχείο χωρίς συνδέσεις προς τα έξω. Περισσότερα για τους ελέγχους και τους φακέλους: <code>README.md</code>.</div>
+</footer>
+</main>
+
+<script>
+"use strict";
+// The form's own groups and fields with the demo's values, and the demo's contract lines. The kit tests keep this block
+// equal to 1_templates/fields.json and 4_demo; SAK_WRITE_GUIDE=1 node 3_build/tests/run_tests.js --quick writes it again.
+const FORM = /*FORM-START*/{"groups":{"contract":"Σύμβαση","provider":"Πάροχος (αποθηκεύεται)","client":"Πελάτης","fee":"Αμοιβή και πληρωμή","services":"Υπηρεσίες (Άρθρο 2)","terms":"Προθεσμίες και όροι","sla":"Επίπεδα εξυπηρέτησης (Παράρτημα 1)","data":"Προσωπικά δεδομένα (Παράρτημα 3)","internal":"Εσωτερικά (μόνο στο φύλλο έγκρισης)"},"fields":[{"k":"mode","g":"contract","l":"Τρόπος πληρωμής","t":"select","ex":"Μηνιαίες δόσεις"},{"k":"n_inst","g":"contract","l":"Αριθμός δόσεων (2–11, μέσα στους 12 μήνες)","t":"int","ex":"10","o":"instalments"},{"k":"contract_no","g":"contract","l":"Αριθμός σύμβασης (για το τελικό)","t":"text","ex":""},{"k":"sign_date","g":"contract","l":"Ημερομηνία υπογραφής (η ημέρα που η σύμβαση δίνεται για υπογραφή)","t":"date","ex":""},{"k":"sign_place","g":"contract","l":"Τόπος υπογραφής (με το άρθρο: «Στην Αθήνα» / «In Athens»)","t":"pair","ex":"Στην Αθήνα / In Athens"},{"k":"start_date","g":"contract","l":"Ημερομηνία Έναρξης (Άρθρο 6.1)","t":"date","ex":""},{"k":"prov_trade","g":"provider","l":"Επωνυμία (όπως στο προοίμιο)","t":"text","ex":"ACME IT SERVICES L.P."},{"k":"prov_reg_name","g":"provider","l":"Ελληνική επωνυμία όπως στο ΓΕΜΗ","t":"text","ex":"ΑΚΜΗ ΠΛΗΡΟΦΟΡΙΚΗ ΕΕ"},{"k":"prov_address","g":"provider","l":"Έδρα (διεύθυνση)","t":"text","ex":"Οδός Δοκιμής 1, 10000 Αθήνα"},{"k":"prov_afm","g":"provider","l":"ΑΦΜ","t":"afm","ex":"123456783"},{"k":"prov_doy","g":"provider","l":"ΔΟΥ","t":"text","ex":"Α Δοκιμής"},{"k":"prov_gemi","g":"provider","l":"Αρ. ΓΕΜΗ","t":"digits","ex":"100000001000"},{"k":"prov_email","g":"provider","l":"Email","t":"email","ex":"info@provider.example"},{"k":"prov_rep_name","g":"provider","l":"Νόμιμος εκπρόσωπος: ονοματεπώνυμο","t":"text","ex":"Δοκιμαστικός Εκπρόσωπος"},{"k":"prov_rep_role","g":"provider","l":"Νόμιμος εκπρόσωπος: ιδιότητα","t":"pair","ex":"Διαχειριστής / Managing Partner"},{"k":"prov_contact_name","g":"provider","l":"Υπεύθυνος επικοινωνίας (3.2): όνομα","t":"text","ex":"Υπεύθυνος Παρόχου"},{"k":"prov_contact_email","g":"provider","l":"Υπεύθυνος επικοινωνίας: email","t":"email","ex":"ops@provider.example"},{"k":"prov_contact_phone","g":"provider","l":"Υπεύθυνος επικοινωνίας: τηλέφωνο","t":"phone","ex":"+30 210 0000001"},{"k":"bank","g":"provider","l":"Τράπεζα (5.4)","t":"text","ex":"Δοκιμαστική Τράπεζα"},{"k":"iban","g":"provider","l":"IBAN (5.4)","t":"iban","ex":"GR16 0110 1250 0000 0001 2300 695"},{"k":"cli_name","g":"client","l":"Επωνυμία (ίδια σε ελληνικό και αγγλικό)","t":"text","ex":"DEMO HOLDINGS S.A."},{"k":"cli_address","g":"client","l":"Έδρα (διεύθυνση)","t":"text","ex":"Οδός Πελάτη 2, 11111 Αθήνα"},{"k":"cli_afm","g":"client","l":"ΑΦΜ","t":"afm","ex":"987654324"},{"k":"cli_doy","g":"client","l":"ΔΟΥ","t":"text","ex":"Β Δοκιμής"},{"k":"cli_gemi","g":"client","l":"Αρ. ΓΕΜΗ","t":"digits","ex":"200000002000"},{"k":"cli_email","g":"client","l":"Email","t":"email","ex":"info@demo.example"},{"k":"cli_rep_name","g":"client","l":"Νόμιμος εκπρόσωπος: ονοματεπώνυμο","t":"text","ex":"Πελάτης Εκπρόσωπος"},{"k":"cli_rep_role","g":"client","l":"Νόμιμος εκπρόσωπος: ιδιότητα","t":"pair","ex":"Διευθύνων Σύμβουλος / Chief Executive Officer"},{"k":"cli_contact_name","g":"client","l":"Υπεύθυνος επικοινωνίας (4.3): όνομα","t":"text","ex":"Υπεύθυνος Πελάτη"},{"k":"cli_contact_email","g":"client","l":"Υπεύθυνος επικοινωνίας: email","t":"email","ex":"it@demo.example"},{"k":"cli_contact_phone","g":"client","l":"Υπεύθυνος επικοινωνίας: τηλέφωνο","t":"phone","ex":"+30 210 0000002"},{"k":"cli_billing_email","g":"client","l":"Email παραλαβής τιμολογίων (5.8)","t":"email","ex":"invoices@demo.example"},{"k":"cli_emergency_name","g":"client","l":"Επαφή έκτακτης ανάγκης (Παράρτημα 2): όνομα","t":"text","ex":"Βάρδια Πελάτη"},{"k":"cli_emergency_phone","g":"client","l":"Επαφή έκτακτης ανάγκης: τηλέφωνο","t":"phone","ex":"+30 690 0000003"},{"k":"vat_rate","g":"fee","l":"ΦΠΑ (%)","t":"int","ex":"24"},{"k":"hourly_rate","g":"fee","l":"Χρέωση πρόσθετων εργασιών ανά ώρα χωρίς ΦΠΑ (2.5, €)","t":"money","ex":"80"},{"k":"pay_days","g":"fee","l":"Εξόφληση τιμολογίου εντός (ημέρες, 5.4)","t":"int","ex":"15"},{"k":"suspend_days","g":"fee","l":"Αναστολή μετά από (ημέρες χωρίς πληρωμή, 5.7)","t":"int","ex":"15"},{"k":"refund_days","g":"fee","l":"Επιστροφή προκαταβολής εντός (ημέρες, 6.4 και Παρ. 1)","t":"int","ex":"30","o":"lump"},{"k":"cap","g":"fee","l":"Όριο ευθύνης (€, 10.2· κενό = η ετήσια αμοιβή)","t":"money","ex":""},{"k":"hosted_systems","g":"services","l":"Συστήματα που φιλοξενούνται (2.1)","t":"pair","ex":"εταιρικός ιστότοπος και βάση δεδομένων ERP / corporate website and ERP database"},{"k":"res_vcpu","g":"services","l":"Πόροι: vCPU","t":"int","ex":"8"},{"k":"res_ram","g":"services","l":"Πόροι: GB RAM","t":"int","ex":"32"},{"k":"res_storage","g":"services","l":"Πόροι: GB αποθηκευτικού χώρου","t":"int","ex":"500"},{"k":"res_traffic","g":"services","l":"Πόροι: TB μηνιαίας κίνησης","t":"int","ex":"2"},{"k":"data_location","g":"services","l":"Τοποθεσία δεδομένων (κέντρο δεδομένων / πάροχος cloud)","t":"pair","ex":"κέντρο δεδομένων στη Γερμανία (ΕΕ) / data centre in Germany (EU)"},{"k":"backup_freq","g":"services","l":"Αντίγραφα ασφαλείας","t":"select","ex":"ημερησίως"},{"k":"backup_days","g":"services","l":"Διατήρηση αντιγράφων (ημέρες)","t":"int","ex":"30"},{"k":"restore_every","g":"services","l":"Δοκιμή επαναφοράς ανά","t":"select","ex":"εξάμηνο"},{"k":"retest_count","g":"services","l":"Επανέλεγχοι μετά την έκθεση","t":"int","ex":"1"},{"k":"retest_days","g":"services","l":"Επανέλεγχος εντός (ημέρες από την έκθεση)","t":"int","ex":"60"},{"k":"meeting_every","g":"services","l":"Συνάντηση προόδου ανά (2.3)","t":"select","ex":"μήνα"},{"k":"consult_hours","g":"services","l":"Ώρες συμβουλευτικής συνολικά (2.3· κενό = οι ώρες του Παραρτήματος 4)","t":"int","ex":""},{"k":"carry_over","g":"services","l":"Οι αχρησιμοποίητες ώρες μετά τη λήξη","t":"select","ex":"δεν μεταφέρονται"},{"k":"maint_notice","g":"terms","l":"Ειδοποίηση για συντήρηση (εργάσιμες ημέρες πριν, 3.6)","t":"int","ex":"3"},{"k":"incident_hours","g":"terms","l":"Ενημέρωση για περιστατικό ασφάλειας εντός (ώρες, 3.7)","t":"int","ex":"24"},{"k":"report_days","g":"terms","l":"Παράδοση έκθεσης εντός (εργάσιμες ημέρες, 3.10)","t":"int","ex":"15"},{"k":"approval_days","g":"terms","l":"Απάντηση Πελάτη σε αιτήματα εντός (εργάσιμες ημέρες, 4.4)","t":"int","ex":"5"},{"k":"cure_days","g":"terms","l":"Προθεσμία επανόρθωσης πριν από καταγγελία (ημέρες, 6.3)","t":"int","ex":"30"},{"k":"data_days","g":"terms","l":"Διάθεση δεδομένων μετά τη λήξη (ημέρες, 6.5)","t":"int","ex":"30"},{"k":"conf_years","g":"terms","l":"Εμπιστευτικότητα μετά τη λήξη (έτη, 7.4)","t":"int","ex":"5"},{"k":"fm_days","g":"terms","l":"Ανωτέρα βία: καταγγελία μετά από (ημέρες, 11)","t":"int","ex":"60"},{"k":"courts","g":"terms","l":"Δικαστήρια (μία λέξη· ελληνικά σε γενική: «Αθηνών»)","t":"pair","ex":"Αθηνών / Athens"},{"k":"notice_form","g":"terms","l":"Η καταγγελία αποστέλλεται και με (12.6)","t":"select","ex":"συστημένη επιστολή ή εξώδικη δήλωση"},{"k":"sla","g":"sla","l":"Μηνιαία διαθεσιμότητα hosting (%, με δεκαδικό: 99,9)","t":"percent","ex":"99,9"},{"k":"support_hours","g":"sla","l":"Ώρες υποστήριξης για τα λοιπά αιτήματα","t":"pair","ex":"Δευτέρα–Παρασκευή, 09:00–17:00 / Monday–Friday, 09:00–17:00"},{"k":"resp_crit_first","g":"sla","l":"Κρίσιμη: πρώτη απόκριση (ώρες)","t":"int","ex":"1"},{"k":"resp_crit_fix","g":"sla","l":"Κρίσιμη: αποκατάσταση (ώρες)","t":"int","ex":"4"},{"k":"resp_high_first","g":"sla","l":"Υψηλή: πρώτη απόκριση (ώρες υποστήριξης)","t":"int","ex":"4"},{"k":"resp_high_fix","g":"sla","l":"Υψηλή: αποκατάσταση (εργάσιμες ημέρες)","t":"int","ex":"1"},{"k":"resp_norm_first","g":"sla","l":"Κανονική: πρώτη απόκριση (εργάσιμες ημέρες)","t":"int","ex":"1"},{"k":"resp_norm_fix","g":"sla","l":"Κανονική: αποκατάσταση (εργάσιμες ημέρες)","t":"int","ex":"3"},{"k":"credit_pct","g":"sla","l":"Πίστωση αν πέσει η διαθεσιμότητα (% της μηνιαίας αμοιβής hosting)","t":"int","ex":"5"},{"k":"credit_days","g":"sla","l":"Αίτημα πίστωσης εντός (ημέρες)","t":"int","ex":"30"},{"k":"data_subjects","g":"data","l":"Κατηγορίες υποκειμένων","t":"pair","ex":"πελάτες, εργαζόμενοι, χρήστες / customers, employees, users"},{"k":"data_types","g":"data","l":"Είδη δεδομένων","t":"pair","ex":"στοιχεία ταυτότητας και επικοινωνίας, αρχεία καταγραφής / identity and contact details, log files"},{"k":"subprocessors","g":"data","l":"Εγκεκριμένοι υπεργολάβοι (πάροχος, χώρα)","t":"pair","ex":"πάροχος cloud με έδρα στη Γερμανία / cloud provider based in Germany"},{"k":"subproc_days","g":"data","l":"Ενημέρωση πριν από νέο υπεργολάβο (ημέρες)","t":"int","ex":"30"},{"k":"breach_hours","g":"data","l":"Γνωστοποίηση παραβίασης εντός (ώρες)","t":"int","ex":"24"},{"k":"revenue_center","g":"internal","l":"Κέντρο εσόδου / έργο","t":"text","ex":"Υπηρεσίες IT"},{"k":"contract_owner","g":"internal","l":"Υπεύθυνος σύμβασης","t":"text","ex":"Υπεύθυνος Παρόχου"},{"k":"basis_hosting","g":"internal","l":"Τεκμηρίωση τιμής: hosting","t":"text","ex":""},{"k":"basis_security","g":"internal","l":"Τεκμηρίωση τιμής: αξιολόγηση ασφάλειας","t":"text","ex":""},{"k":"basis_consulting","g":"internal","l":"Τεκμηρίωση τιμής: συμβουλευτικές","t":"text","ex":""}],"lines":[{"name":"Φιλοξενία εφαρμογών και ERP","unit":"month","qty":12,"price":125000},{"name":"Αντίγραφα ασφαλείας εκτός έδρας","unit":"year","qty":1,"price":500000},{"name":"Δοκιμή παρείσδυσης εξωτερική","unit":"once","qty":2,"price":600000,"pt":"external","on":true},{"name":"Δοκιμή παρείσδυσης εσωτερική","unit":"once","qty":1,"price":750000,"pt":"internal","on":false},{"name":"Δοκιμή παρείσδυσης εφαρμογής","unit":"once","qty":1,"price":900000,"pt":"application","on":false},{"name":"Αξιολόγηση ευπαθειών","unit":"year","qty":1,"price":800000},{"name":"Συμβουλευτικές υπηρεσίες","unit":"hour","qty":40,"price":25000}]}/*FORM-END*/;
+const FIELDS = FORM.fields, GROUPS = FORM.groups;
+// fields that the demo leaves to the form (it proposes them on every new contract)
+const EX = { contract_no: "2027-001", sign_date: "η σημερινή ημέρα", start_date: "η 1η του επόμενου μήνα" };
+// what to watch for, field by field; a field without a note gets the note of its kind
+const TIPS = {
+  mode: "Δόσεις ή ένα τιμολόγιο για όλη την αμοιβή στην Ημερομηνία Έναρξης.",
+  n_inst: "Μόνο αριθμός που μοιράζει ακριβώς αμοιβή και ΦΠΑ. Η φόρμα δείχνει ποιοι επιτρέπονται.",
+  contract_no: "Η φόρμα προτείνει τον επόμενο της χρονιάς. Υποχρεωτικός μόνο στο τελικό.",
+  sign_date: "Σήμερα ή αργότερα. Ημέρα που πέρασε: προειδοποίηση στο σχέδιο, απόρριψη στο τελικό.",
+  sign_place: "Με το άρθρο, όπως θα διαβαστεί στη φράση: «Στην Αθήνα» και «In Athens».",
+  start_date: "Από εδώ μετρούν οι 12 μήνες και οι ημερομηνίες τιμολόγησης.",
+  prov_trade: "Με λατινικούς χαρακτήρες: εμφανίζεται και στο αγγλικό εξώφυλλο.",
+  prov_reg_name: "Ακριβώς όπως στο ΓΕΜΗ, στα ελληνικά. Το «Από VIES» τη φέρνει.",
+  prov_afm: "9 ψηφία. Το «Από VIES» φέρνει ελληνική επωνυμία και έδρα.",
+  prov_gemi: "Μόνο ψηφία. Συμπληρώνεται με το χέρι.", cli_gemi: "Μόνο ψηφία. Συμπληρώνεται με το χέρι.",
+  prov_doy: "Συμπληρώνεται με το χέρι.", cli_doy: "Συμπληρώνεται με το χέρι.",
+  prov_rep_role: "Ελληνικά και αγγλικά, π.χ. Διαχειριστής και Managing Partner.", cli_rep_role: "Ελληνικά και αγγλικά.",
+  iban: "Με ή χωρίς κενά. Ελέγχεται πριν μπει στη σύμβαση.",
+  cli_name: "Ίδια στο ελληνικό και στο αγγλικό κείμενο. Το «Από VIES» τη φέρνει.",
+  cli_afm: "9 ψηφία. Το «Από VIES» φέρνει επωνυμία και διεύθυνση.",
+  cli_billing_email: "Εκεί στέλνονται τα τιμολόγια (5.8).", cli_emergency_name: "Ποιον καλείτε σε κρίσιμο περιστατικό (Παράρτημα 2).",
+  vat_rate: "Ο ΦΠΑ πρέπει να βγαίνει ακριβής στο λεπτό για το σύνολο.",
+  hourly_rate: "Για εργασίες εκτός σύμβασης (2.5), χωρίς ΦΠΑ.",
+  refund_days: "Ισχύει μόνο στον τρόπο πληρωμής «Εφάπαξ».",
+  cap: "Αν μείνει κενό, όριο ευθύνης είναι η ετήσια αμοιβή.",
+  hosted_systems: "Τι φιλοξενείτε, σε μία φράση. Ίδιοι αριθμοί στα δύο κείμενα.",
+  data_location: "Πού βρίσκονται τα δεδομένα: κέντρο δεδομένων ή πάροχος cloud, και χώρα.",
+  consult_hours: "Αν μείνει κενό, μπαίνουν οι ώρες των γραμμών με μονάδα «ώρα». Στο τελικό πρέπει να είναι ίδιες.",
+  courts: "Μία λέξη. Στα ελληνικά σε γενική: «Αθηνών».",
+  sla: "Με δεκαδικό, π.χ. 99,9.", support_hours: "Ίδιες ώρες, με την ίδια σειρά, στα δύο κείμενα.",
+  subprocessors: "Ποιος τρίτος επεξεργάζεται δεδομένα για εσάς: πάροχος και χώρα.",
+  data_subjects: "Ποιων τα δεδομένα επεξεργάζεστε.", data_types: "Τι είδους δεδομένα.",
+};
+const KIND = { pair: "Ελληνικά αριστερά, αγγλικά δεξιά.", int: "Ακέραιος αριθμός.", money: "Ποσό σε ευρώ, π.χ. 50000 ή 50.000,00.", email: "Διεύθυνση email.",
+  phone: "Ψηφία, κενά, +, -, παρενθέσεις.", date: "Ημερομηνία από το ημερολόγιο.", select: "Επιλογή από λίστα.", text: "Κείμενο, ίδιο στα δύο έγγραφα.", digits: "Μόνο ψηφία.", afm: "9 ψηφία.", iban: "IBAN.", percent: "Ποσοστό με δεκαδικό." };
+
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, kids = []) => { const e = document.createElement(tag); Object.assign(e, props); for (const k of kids) e.append(k); return e; };
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const money = (c) => String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + String(c % 100).padStart(2, "0");
+const pad = (n) => String(n).padStart(2, "0");
+const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const dmy = (d) => `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+
+// ---------- sections appear as they are reached; the step bar follows ----------
+const links = [...document.querySelectorAll(".nav a")], bar = $(".nav .wrap");
+const blocks = [...document.querySelectorAll(".reveal")], sections = [...document.querySelectorAll("main section")];
+let current = "";
+// called at the end of this script, and on every scroll: shows the blocks that have come into view (also the ones
+// above it, when the page opens at a later step) and marks the step being read
+function look() {
+  const h = innerHeight;
+  for (const n of blocks) if (!n.classList.contains("in") && n.getBoundingClientRect().top < h * 0.92) { n.classList.add("in"); if (n.matches("[data-typing]")) type(n); }
+  let now = "";
+  for (const s of sections) if (s.getBoundingClientRect().top < h * 0.45) now = s.id;
+  if (now === current) return;
+  current = now;
+  links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + now));
+  const on = $(".nav a.on");
+  if (on) bar.scrollTo({ left: on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
+}
+
+// ---------- the mock forms fill themselves in ----------
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let typing = 0;
+async function type(box) {
+  const run = ++typing; box.dataset.run = run;
+  const live = () => box.dataset.run === String(run);
+  const toast = box.querySelector(".toast"); if (toast) toast.classList.remove("show");
+  // the cells are filled in the order a person would fill them (data-o), which is not the order of the form: tax number first
+  const cells = [...box.querySelectorAll("[data-tw]")].sort((a, b) => a.dataset.o - b.dataset.o), hits = [...box.querySelectorAll("[data-hit]")];
+  cells.forEach((c) => { c.textContent = ""; c.classList.remove("now"); });
+  if (calm) { cells.forEach((c) => { c.textContent = c.dataset.tw; }); if (toast) toast.classList.add("show"); return; }
+  await sleep(500);   // the block is still fading in
+  let vies = false;
+  for (const c of cells) {
+    if (!live()) return;
+    // the fields that VIES brings arrive at once, after its button is pressed
+    if (c.hasAttribute("data-fast")) {
+      if (!vies) { vies = true; hits[0].classList.remove("hit"); void hits[0].offsetWidth; hits[0].classList.add("hit"); await sleep(900); }
+      c.textContent = c.dataset.tw; await sleep(220); continue;
+    }
+    c.classList.add("now");
+    for (const ch of c.dataset.tw) { if (!live()) return; c.textContent += ch; await sleep(26); }
+    c.classList.remove("now"); await sleep(160);
+  }
+  const save = hits[hits.length - 1];
+  if (save && hits.length > 1) { save.classList.remove("hit"); void save.offsetWidth; save.classList.add("hit"); await sleep(900); }
+  if (toast && live()) toast.classList.add("show");
+}
+document.querySelectorAll("[data-again]").forEach((b) => { b.onclick = () => type(document.getElementById(b.dataset.again)); });
+
+// ---------- services, clause 2.2, Annex 4 and the instalments ----------
+const PT = { external: { el: "εξωτερική", en: "external" }, internal: { el: "εσωτερική", en: "internal" }, application: { el: "εφαρμογής", en: "application" } };
+const UNIT = { month: ["μήνας", "μήνες"], hour: ["ώρα", "ώρες"], year: ["έτος", "έτη"], once: ["(εφάπαξ)", "φορές"] };
+// the demo's contract lines (prices in cents); the penetration tests of the demo catalog that the contract does not
+// have yet are there too, switched off
+const LINES = FORM.lines;
+let MODE = "inst", N = 10, fresh = "";
+function sim() {
+  const lines = LINES.filter((l) => !l.pt || l.on), types = Object.keys(PT).filter((t) => LINES.some((l) => l.pt === t && l.on));
+  const net = lines.reduce((a, l) => a + l.qty * l.price, 0), vat = net * 24 / 100;
+  // clause 2.2: exactly the types of the lines, in a fixed order; none, and the line is left out
+  const cEl = $("#c-el"), cEn = $("#c-en");
+  cEl.className = cEn.className = "line" + (types.length ? "" : " gone");
+  cEl.textContent = types.length ? `- Δοκιμή παρείσδυσης (penetration test): ${types.map((t) => PT[t].el).join(", ")}.` : "Η 2.2 δεν αναφέρει δοκιμή παρείσδυσης: καμία γραμμή δεν έχει είδος.";
+  cEn.textContent = types.length ? `- Penetration test: ${types.map((t) => PT[t].en).join(", ")}.` : "";
+  if (fresh) for (const c of [cEl, cEn]) { c.classList.add("flash"); setTimeout(() => c.classList.remove("flash"), 700); }
+  $("#annex").replaceChildren(...lines.map((l) => {
+    const tr = el("tr", { className: l.pt === fresh ? "new" : "" }, [el("td", {}, [l.name + " ", ...(l.pt ? [el("span", { className: "pt " + l.pt, textContent: PT[l.pt].el })] : [])]),
+      el("td", { textContent: `${l.qty} ${UNIT[l.unit][l.qty === 1 ? 0 : 1]}` }), el("td", { className: "r", textContent: money(l.price) }), el("td", { className: "r", textContent: money(l.qty * l.price) })]);
+    return tr;
+  }));
+  $("#a-total").textContent = money(net); $("#s-net").textContent = money(net) + " €"; $("#s-vat").textContent = money(vat) + " €"; $("#s-tot").textContent = money(net + vat) + " €";
+  // equal instalments: only the counts that divide both the fee and the VAT to the cent
+  const allowed = []; for (let n = 2; n <= 11; n++) if (net % n === 0 && vat % n === 0) allowed.push(n);
+  if (!allowed.includes(N)) N = allowed.includes(10) ? 10 : allowed[allowed.length - 1];
+  const ns = $("#ns"); ns.style.visibility = MODE === "inst" ? "visible" : "hidden";
+  ns.replaceChildren(...Array.from({ length: 10 }, (_, i) => i + 2).map((n) => { const b = el("button", { className: "n" + (n === N ? " on" : ""), textContent: n, disabled: !allowed.includes(n), title: allowed.includes(n) ? "" : "δεν βγαίνει ίση στο λεπτό" }); b.onclick = () => { N = n; fresh = ""; sim(); const on = $("#ns .n.on"); if (on) on.focus(); }; return b; }));
+  const count = MODE === "inst" ? N : 1;
+  $("#months").replaceChildren(...Array.from({ length: 12 }, (_, i) => el("div", { className: "m" + (i < count ? " pay" : "") }, [el("b", { textContent: `${i + 1}ος μήνας` }), i < count ? money((net + vat) / count) : "–"])));
+  const tail = N === 11 ? "Κατά τον 12ο μήνα δεν εκδίδεται τιμολόγιο." : N === 10 ? "Κατά τον 11ο και τον 12ο μήνα δεν εκδίδεται τιμολόγιο." : `Κατά τους μήνες ${N + 1}–12 δεν εκδίδεται τιμολόγιο.`;
+  $("#inst-text").textContent = MODE === "inst"
+    ? `${N} ισόποσες μηνιαίες δόσεις των ${money(net / N)} € πλέον ΦΠΑ ${money(vat / N)} €, δηλαδή ${money((net + vat) / N)} € η καθεμία. ${tail} Επιτρέπονται: ${allowed.join(", ")}.`
+    : `Ένα τιμολόγιο ${money(net + vat)} € για όλη την αμοιβή, στην Ημερομηνία Έναρξης.`;
+  fresh = "";
+}
+$("#toggles").replaceChildren(...LINES.filter((l) => l.pt).map((l) => {
+  const b = el("button", { className: "tg", textContent: `${PT[l.pt].el} · ${money(l.price)} €` });
+  b.setAttribute("aria-pressed", String(l.on));
+  b.onclick = () => { l.on = !l.on; b.setAttribute("aria-pressed", String(l.on)); fresh = l.pt; sim(); };
+  return b;
+}));
+document.querySelectorAll("#mode button").forEach((b) => { b.onclick = () => { MODE = b.dataset.m; document.querySelectorAll("#mode button").forEach((x) => x.classList.toggle("on", x === b)); sim(); }; });
+sim();
+
+// ---------- the signing date: yesterday, today, tomorrow on this machine's clock ----------
+const today = new Date(), shift = (k) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + k);
+let KINDSEL = "draft";
+function days() {
+  const final = KINDSEL === "final";
+  const cards = [[-1, "χθες", "past" + (final ? " final" : ""), final ? "απόρριψη" : "προειδοποίηση"], [0, "σήμερα", "good today", "δεκτή"], [1, "αύριο", "good", "δεκτή"]];
+  $("#days").replaceChildren(...cards.map(([k, w, cls, v]) => el("div", { className: "day " + cls }, [el("div", { className: "d", textContent: dmy(shift(k)) }), el("div", { className: "w", textContent: w }), el("div", { className: "v", textContent: v })])));
+  $("#day-text").textContent = final
+    ? "Στο τελικό, ημέρα που έχει περάσει απορρίπτεται. Η ημερομηνία υπογραφής είναι η ημέρα που δίνετε τη σύμβαση για υπογραφή: σήμερα, ή αργότερα αν την παραδίδετε άλλη ημέρα."
+    : "Στο σχέδιο, ημέρα που έχει περάσει δίνει μόνο προειδοποίηση: το σχέδιο βγαίνει για να το διαβάσετε.";
+}
+document.querySelectorAll("#kind button").forEach((b) => { b.onclick = () => { KINDSEL = b.dataset.k; document.querySelectorAll("#kind button").forEach((x) => x.classList.toggle("on", x === b)); days(); }; });
+days();
+for (const [id, tail] of [["fn-d", "_draft"], ["fn-f", ""], ["fn-t", ""]]) $("#" + id).textContent = `${iso(today)}_demo-holdings-s-a${tail}${id === "fn-t" ? "/" : ""}`;
+
+// ---------- the template lock ----------
+$("#lock-btn").onclick = () => {
+  const open = $("#lock").classList.toggle("open");
+  $("#lock-ok").style.display = open ? "" : "none";
+  $("#lock-btn").textContent = open ? "↻ Ξανά από την αρχή" : "Αποθήκευση ως πρότυπο";
+};
+
+// ---------- checklist (remembered on this computer) ----------
+const boxes = [...document.querySelectorAll(".check input")];
+let done = []; try { done = JSON.parse(localStorage.getItem("sak-guide-check") || "[]"); } catch (e) { /* no storage: nothing is remembered */ }
+const meter = () => { $("#meter").style.width = `${(boxes.filter((b) => b.checked).length / boxes.length) * 100}%`; };
+boxes.forEach((b) => { b.checked = done.includes(b.dataset.c); b.onchange = () => { meter(); try { localStorage.setItem("sak-guide-check", JSON.stringify(boxes.filter((x) => x.checked).map((x) => x.dataset.c))); } catch (e) { /* not remembered */ } }; });
+meter();
+
+// ---------- every field of the form ----------
+function fields(q) {
+  const want = q.trim().toLowerCase(), kids = [];
+  for (const [g, title] of Object.entries(GROUPS)) {
+    const rows = FIELDS.filter((f) => f.g === g && (!want || `${f.l} ${f.ex} ${TIPS[f.k] || ""} ${title}`.toLowerCase().includes(want)));
+    if (!rows.length) continue;
+    kids.push(el("h3", { textContent: title }), el("table", {}, rows.map((f) => el("tr", {}, [
+      el("td", {}, [f.l, ...(f.o ? [el("span", { className: "only", textContent: f.o === "lump" ? "μόνο εφάπαξ" : "μόνο δόσεις" })] : [])]),
+      el("td", { textContent: f.ex || EX[f.k] || "–" }), el("td", { className: "tipc", textContent: TIPS[f.k] || (g === "internal" ? "Μόνο στο φύλλο έγκρισης, ποτέ στη σύμβαση. Προαιρετικό." : KIND[f.t] || "") })]))));
+  }
+  $("#fields").replaceChildren(...(kids.length ? kids : [el("p", { textContent: "Κανένα πεδίο δεν ταιριάζει." })]));
+}
+$("#q").oninput = () => fields($("#q").value);
+fields("");
+
+// ---------- start: from here on the blocks wait for their turn. Without this (no script, a script error above)
+// nothing was hidden, and the page is simply all there ----------
+if (!calm) document.documentElement.classList.add("anim");
+let queued = false;
+addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; look(); }); } }, { passive: true });
+for (const ev of ["resize", "load", "hashchange", "pageshow"]) addEventListener(ev, look);
+look();
+</script>
+</body>
+</html>

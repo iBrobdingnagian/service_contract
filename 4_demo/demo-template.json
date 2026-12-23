@@ -1,0 +1,135 @@
+{
+  "values": {
+    "mode": "instalments",
+    "n_inst": "10",
+    "sign_place": {
+      "el": "Στην Αθήνα",
+      "en": "In Athens"
+    },
+    "vat_rate": "24",
+    "hourly_rate": "80",
+    "pay_days": "15",
+    "suspend_days": "15",
+    "refund_days": "30",
+    "hosted_systems": {
+      "el": "εταιρικός ιστότοπος και βάση δεδομένων ERP",
+      "en": "corporate website and ERP database"
+    },
+    "res_vcpu": "8",
+    "res_ram": "32",
+    "res_storage": "500",
+    "res_traffic": "2",
+    "data_location": {
+      "el": "κέντρο δεδομένων στη Γερμανία (ΕΕ)",
+      "en": "data centre in Germany (EU)"
+    },
+    "backup_freq": "daily",
+    "backup_days": "30",
+    "restore_every": "6m",
+    "retest_count": "1",
+    "retest_days": "60",
+    "meeting_every": "1m",
+    "carry_over": "no",
+    "maint_notice": "3",
+    "incident_hours": "24",
+    "report_days": "15",
+    "approval_days": "5",
+    "cure_days": "30",
+    "data_days": "30",
+    "conf_years": "5",
+    "fm_days": "60",
+    "courts": {
+      "el": "Αθηνών",
+      "en": "Athens"
+    },
+    "notice_form": "both",
+    "sla": "99,9",
+    "support_hours": {
+      "el": "Δευτέρα–Παρασκευή, 09:00–17:00",
+      "en": "Monday–Friday, 09:00–17:00"
+    },
+    "resp_crit_first": "1",
+    "resp_crit_fix": "4",
+    "resp_high_first": "4",
+    "resp_high_fix": "1",
+    "resp_norm_first": "1",
+    "resp_norm_fix": "3",
+    "credit_pct": "5",
+    "credit_days": "30",
+    "data_subjects": {
+      "el": "πελάτες, εργαζόμενοι, χρήστες",
+      "en": "customers, employees, users"
+    },
+    "data_types": {
+      "el": "στοιχεία ταυτότητας και επικοινωνίας, αρχεία καταγραφής",
+      "en": "identity and contact details, log files"
+    },
+    "subprocessors": {
+      "el": "πάροχος cloud με έδρα στη Γερμανία",
+      "en": "cloud provider based in Germany"
+    },
+    "subproc_days": "30",
+    "breach_hours": "24",
+    "revenue_center": "Υπηρεσίες IT",
+    "contract_owner": "Υπεύθυνος Παρόχου",
+    "services": [
+      {
+        "name": {
+          "el": "Φιλοξενία εφαρμογών και ERP",
+          "en": "Hosting of applications and ERP"
+        },
+        "cat": "hosting",
+        "unit": "month",
+        "qty": "12",
+        "price": "1.250,00",
+        "list_price": "1.250,00"
+      },
+      {
+        "name": {
+          "el": "Αντίγραφα ασφαλείας εκτός έδρας",
+          "en": "Off-site backups"
+        },
+        "cat": "hosting",
+        "unit": "year",
+        "qty": "1",
+        "price": "5.000,00",
+        "list_price": "5.000,00"
+      },
+      {
+        "name": {
+          "el": "Δοκιμή παρείσδυσης εξωτερική",
+          "en": "External penetration test"
+        },
+        "cat": "security",
+        "unit": "once",
+        "qty": "2",
+        "price": "6.000,00",
+        "list_price": "6.000,00",
+        "pentest": "external"
+      },
+      {
+        "name": {
+          "el": "Αξιολόγηση ευπαθειών",
+          "en": "Vulnerability assessment"
+        },
+        "cat": "security",
+        "unit": "year",
+        "qty": "1",
+        "price": "8.000,00",
+        "list_price": "8.500,00"
+      },
+      {
+        "name": {
+          "el": "Συμβουλευτικές υπηρεσίες",
+          "en": "Consulting services"
+        },
+        "cat": "consulting",
+        "unit": "hour",
+        "qty": "40",
+        "price": "250,00",
+        "list_price": "250,00"
+      }
+    ]
+  },
+  "example": false
+}

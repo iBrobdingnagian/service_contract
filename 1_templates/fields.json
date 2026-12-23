@@ -1,0 +1,990 @@
+{
+  "about": "Fields of the form. type: text (same text in both languages), pair (Greek and English text), int, money (euros), percent (decimal), date, email, afm (9 digits), iban, select (options with Greek and English text), bool. ph: what a draft shows while the field is empty. Fields marked internal go only to the approval sheet. Fields marked computed are not typed: fee_net and the 5.2 split come from the services (Annex 4), and so does the penetration test of clause 2.2 (the types of the lines that carry one).",
+  "groups": [
+    {
+      "id": "contract",
+      "label": "Σύμβαση"
+    },
+    {
+      "id": "provider",
+      "label": "Πάροχος (αποθηκεύεται)"
+    },
+    {
+      "id": "client",
+      "label": "Πελάτης"
+    },
+    {
+      "id": "fee",
+      "label": "Αμοιβή και πληρωμή"
+    },
+    {
+      "id": "services",
+      "label": "Υπηρεσίες (Άρθρο 2)"
+    },
+    {
+      "id": "terms",
+      "label": "Προθεσμίες και όροι"
+    },
+    {
+      "id": "sla",
+      "label": "Επίπεδα εξυπηρέτησης (Παράρτημα 1)"
+    },
+    {
+      "id": "data",
+      "label": "Προσωπικά δεδομένα (Παράρτημα 3)"
+    },
+    {
+      "id": "internal",
+      "label": "Εσωτερικά (μόνο στο φύλλο έγκρισης)"
+    }
+  ],
+  "fields": [
+    {
+      "key": "mode",
+      "group": "contract",
+      "label": "Τρόπος πληρωμής",
+      "type": "select",
+      "default": "instalments",
+      "options": [
+        {
+          "id": "instalments",
+          "el": "Μηνιαίες δόσεις",
+          "en": "Monthly instalments"
+        },
+        {
+          "id": "lump",
+          "el": "Εφάπαξ (ένα τιμολόγιο)",
+          "en": "Single payment"
+        }
+      ]
+    },
+    {
+      "key": "n_inst",
+      "group": "contract",
+      "label": "Αριθμός δόσεων (2–11, μέσα στους 12 μήνες)",
+      "type": "int",
+      "min": 2,
+      "max": 11,
+      "default": "10",
+      "only": "instalments"
+    },
+    {
+      "key": "contract_no",
+      "group": "contract",
+      "label": "Αριθμός σύμβασης (για το τελικό)",
+      "type": "text",
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "sign_date",
+      "group": "contract",
+      "label": "Ημερομηνία υπογραφής (η ημέρα που η σύμβαση δίνεται για υπογραφή)",
+      "type": "date",
+      "ph": {
+        "el": "[ημερομηνία]",
+        "en": "[date]"
+      }
+    },
+    {
+      "key": "sign_place",
+      "group": "contract",
+      "label": "Τόπος υπογραφής (με το άρθρο: «Στην Αθήνα» / «In Athens»)",
+      "type": "pair",
+      "default": {
+        "el": "Στην Αθήνα",
+        "en": "In Athens"
+      },
+      "ph": {
+        "el": "Στην [πόλη]",
+        "en": "In [city]"
+      }
+    },
+    {
+      "key": "start_date",
+      "group": "contract",
+      "label": "Ημερομηνία Έναρξης (Άρθρο 6.1)",
+      "type": "date",
+      "ph": {
+        "el": "[ημερομηνία]",
+        "en": "[date]"
+      }
+    },
+    {
+      "key": "prov_trade",
+      "group": "provider",
+      "label": "Επωνυμία (όπως στο προοίμιο)",
+      "type": "text",
+      "ph": {
+        "el": "[επωνυμία]",
+        "en": "[name]"
+      }
+    },
+    {
+      "key": "prov_reg_name",
+      "group": "provider",
+      "label": "Ελληνική επωνυμία όπως στο ΓΕΜΗ",
+      "type": "text",
+      "ph": {
+        "el": "[ελληνική επωνυμία όπως στο ΓΕΜΗ]",
+        "en": "[Greek name as registered with GEMI]"
+      }
+    },
+    {
+      "key": "prov_address",
+      "group": "provider",
+      "label": "Έδρα (διεύθυνση)",
+      "type": "text",
+      "ph": {
+        "el": "[διεύθυνση]",
+        "en": "[address]"
+      }
+    },
+    {
+      "key": "prov_afm",
+      "group": "provider",
+      "label": "ΑΦΜ",
+      "type": "afm",
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "prov_doy",
+      "group": "provider",
+      "label": "ΔΟΥ",
+      "type": "text",
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "prov_gemi",
+      "group": "provider",
+      "label": "Αρ. ΓΕΜΗ",
+      "type": "digits",
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "prov_email",
+      "group": "provider",
+      "label": "Email",
+      "type": "email",
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "prov_rep_name",
+      "group": "provider",
+      "label": "Νόμιμος εκπρόσωπος: ονοματεπώνυμο",
+      "type": "text",
+      "ph": {
+        "el": "[ονοματεπώνυμο]",
+        "en": "[full name]"
+      }
+    },
+    {
+      "key": "prov_rep_role",
+      "group": "provider",
+      "label": "Νόμιμος εκπρόσωπος: ιδιότητα",
+      "type": "pair",
+      "ph": {
+        "el": "[ιδιότητα]",
+        "en": "[capacity]"
+      }
+    },
+    {
+      "key": "prov_contact_name",
+      "group": "provider",
+      "label": "Υπεύθυνος επικοινωνίας (3.2): όνομα",
+      "type": "text",
+      "ph": {
+        "el": "[όνομα]",
+        "en": "[name]"
+      }
+    },
+    {
+      "key": "prov_contact_email",
+      "group": "provider",
+      "label": "Υπεύθυνος επικοινωνίας: email",
+      "type": "email",
+      "ph": {
+        "el": "[email]",
+        "en": "[email]"
+      }
+    },
+    {
+      "key": "prov_contact_phone",
+      "group": "provider",
+      "label": "Υπεύθυνος επικοινωνίας: τηλέφωνο",
+      "type": "phone",
+      "ph": {
+        "el": "[τηλέφωνο]",
+        "en": "[telephone]"
+      }
+    },
+    {
+      "key": "bank",
+      "group": "provider",
+      "label": "Τράπεζα (5.4)",
+      "type": "text",
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "iban",
+      "group": "provider",
+      "label": "IBAN (5.4)",
+      "type": "iban",
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "cli_name",
+      "group": "client",
+      "label": "Επωνυμία (ίδια σε ελληνικό και αγγλικό)",
+      "type": "text",
+      "ph": {
+        "el": "[επωνυμία Πελάτη]",
+        "en": "[Client name]"
+      }
+    },
+    {
+      "key": "cli_address",
+      "group": "client",
+      "label": "Έδρα (διεύθυνση)",
+      "type": "text",
+      "ph": {
+        "el": "[διεύθυνση]",
+        "en": "[address]"
+      }
+    },
+    {
+      "key": "cli_afm",
+      "group": "client",
+      "label": "ΑΦΜ",
+      "type": "afm",
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "cli_doy",
+      "group": "client",
+      "label": "ΔΟΥ",
+      "type": "text",
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "cli_gemi",
+      "group": "client",
+      "label": "Αρ. ΓΕΜΗ",
+      "type": "digits",
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "cli_email",
+      "group": "client",
+      "label": "Email",
+      "type": "email",
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "cli_rep_name",
+      "group": "client",
+      "label": "Νόμιμος εκπρόσωπος: ονοματεπώνυμο",
+      "type": "text",
+      "ph": {
+        "el": "[ονοματεπώνυμο]",
+        "en": "[full name]"
+      }
+    },
+    {
+      "key": "cli_rep_role",
+      "group": "client",
+      "label": "Νόμιμος εκπρόσωπος: ιδιότητα",
+      "type": "pair",
+      "ph": {
+        "el": "[ιδιότητα]",
+        "en": "[capacity]"
+      }
+    },
+    {
+      "key": "cli_contact_name",
+      "group": "client",
+      "label": "Υπεύθυνος επικοινωνίας (4.3): όνομα",
+      "type": "text",
+      "ph": {
+        "el": "[όνομα]",
+        "en": "[name]"
+      }
+    },
+    {
+      "key": "cli_contact_email",
+      "group": "client",
+      "label": "Υπεύθυνος επικοινωνίας: email",
+      "type": "email",
+      "ph": {
+        "el": "[email]",
+        "en": "[email]"
+      }
+    },
+    {
+      "key": "cli_contact_phone",
+      "group": "client",
+      "label": "Υπεύθυνος επικοινωνίας: τηλέφωνο",
+      "type": "phone",
+      "ph": {
+        "el": "[τηλέφωνο]",
+        "en": "[telephone]"
+      }
+    },
+    {
+      "key": "cli_billing_email",
+      "group": "client",
+      "label": "Email παραλαβής τιμολογίων (5.8)",
+      "type": "email",
+      "ph": {
+        "el": "[email παραλαβής τιμολογίων]",
+        "en": "[email for invoices]"
+      }
+    },
+    {
+      "key": "cli_emergency_name",
+      "group": "client",
+      "label": "Επαφή έκτακτης ανάγκης (Παράρτημα 2): όνομα",
+      "type": "text",
+      "ph": {
+        "el": "[όνομα]",
+        "en": "[name]"
+      }
+    },
+    {
+      "key": "cli_emergency_phone",
+      "group": "client",
+      "label": "Επαφή έκτακτης ανάγκης: τηλέφωνο",
+      "type": "phone",
+      "ph": {
+        "el": "[τηλέφωνο]",
+        "en": "[telephone]"
+      }
+    },
+    {
+      "key": "services",
+      "group": "fee",
+      "label": "Υπηρεσίες σύμβασης (από τον κατάλογο)",
+      "type": "services"
+    },
+    {
+      "key": "fee_net",
+      "group": "fee",
+      "label": "Ετήσια αμοιβή χωρίς ΦΠΑ (υπολογίζεται από τις υπηρεσίες)",
+      "type": "money",
+      "computed": true
+    },
+    {
+      "key": "vat_rate",
+      "group": "fee",
+      "label": "ΦΠΑ (%)",
+      "type": "int",
+      "min": 0,
+      "max": 30,
+      "default": "24"
+    },
+    {
+      "key": "split_hosting",
+      "group": "fee",
+      "label": "Κατανομή 5.2: Hosting (υπολογίζεται)",
+      "type": "money",
+      "computed": true
+    },
+    {
+      "key": "split_security",
+      "group": "fee",
+      "label": "Κατανομή 5.2: Αξιολόγηση ασφάλειας (υπολογίζεται)",
+      "type": "money",
+      "computed": true
+    },
+    {
+      "key": "split_consulting",
+      "group": "fee",
+      "label": "Κατανομή 5.2: Συμβουλευτικές (υπολογίζεται)",
+      "type": "money",
+      "computed": true
+    },
+    {
+      "key": "hourly_rate",
+      "group": "fee",
+      "label": "Χρέωση πρόσθετων εργασιών ανά ώρα χωρίς ΦΠΑ (2.5, €)",
+      "type": "money",
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "pay_days",
+      "group": "fee",
+      "label": "Εξόφληση τιμολογίου εντός (ημέρες, 5.4)",
+      "type": "int",
+      "min": 2,
+      "max": 120,
+      "default": "15"
+    },
+    {
+      "key": "suspend_days",
+      "group": "fee",
+      "label": "Αναστολή μετά από (ημέρες χωρίς πληρωμή, 5.7)",
+      "type": "int",
+      "min": 2,
+      "max": 120,
+      "default": "15"
+    },
+    {
+      "key": "refund_days",
+      "group": "fee",
+      "label": "Επιστροφή προκαταβολής εντός (ημέρες, 6.4 και Παρ. 1)",
+      "type": "int",
+      "min": 2,
+      "max": 120,
+      "default": "30",
+      "only": "lump"
+    },
+    {
+      "key": "cap",
+      "group": "fee",
+      "label": "Όριο ευθύνης (€, 10.2· κενό = η ετήσια αμοιβή)",
+      "type": "money"
+    },
+    {
+      "key": "hosted_systems",
+      "group": "services",
+      "label": "Συστήματα που φιλοξενούνται (2.1)",
+      "type": "pair",
+      "ph": {
+        "el": "[εφαρμογές / ιστότοποι / βάσεις δεδομένων]",
+        "en": "[applications / websites / databases]"
+      }
+    },
+    {
+      "key": "res_vcpu",
+      "group": "services",
+      "label": "Πόροι: vCPU",
+      "type": "int",
+      "min": 1,
+      "max": 100000,
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "res_ram",
+      "group": "services",
+      "label": "Πόροι: GB RAM",
+      "type": "int",
+      "min": 1,
+      "max": 1000000,
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "res_storage",
+      "group": "services",
+      "label": "Πόροι: GB αποθηκευτικού χώρου",
+      "type": "int",
+      "min": 1,
+      "max": 10000000,
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "res_traffic",
+      "group": "services",
+      "label": "Πόροι: TB μηνιαίας κίνησης",
+      "type": "int",
+      "min": 1,
+      "max": 100000,
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "data_location",
+      "group": "services",
+      "label": "Τοποθεσία δεδομένων (κέντρο δεδομένων / πάροχος cloud)",
+      "type": "pair",
+      "ph": {
+        "el": "[κέντρο δεδομένων / πάροχος cloud]",
+        "en": "[data centre / cloud provider]"
+      }
+    },
+    {
+      "key": "backup_freq",
+      "group": "services",
+      "label": "Αντίγραφα ασφαλείας",
+      "type": "select",
+      "default": "daily",
+      "options": [
+        {
+          "id": "daily",
+          "el": "ημερησίως",
+          "en": "daily"
+        },
+        {
+          "id": "weekly",
+          "el": "εβδομαδιαίως",
+          "en": "weekly"
+        }
+      ]
+    },
+    {
+      "key": "backup_days",
+      "group": "services",
+      "label": "Διατήρηση αντιγράφων (ημέρες)",
+      "type": "int",
+      "min": 2,
+      "max": 3650,
+      "default": "30"
+    },
+    {
+      "key": "restore_every",
+      "group": "services",
+      "label": "Δοκιμή επαναφοράς ανά",
+      "type": "select",
+      "default": "6m",
+      "options": [
+        {
+          "id": "1m",
+          "el": "μήνα",
+          "en": "month"
+        },
+        {
+          "id": "3m",
+          "el": "τρίμηνο",
+          "en": "three months"
+        },
+        {
+          "id": "6m",
+          "el": "εξάμηνο",
+          "en": "six months"
+        },
+        {
+          "id": "12m",
+          "el": "έτος",
+          "en": "year"
+        }
+      ]
+    },
+    {
+      "key": "pentest",
+      "group": "services",
+      "label": "Δοκιμή παρείσδυσης στην 2.2 (υπολογίζεται από τις υπηρεσίες)",
+      "type": "bool",
+      "computed": true
+    },
+    {
+      "key": "pentest_scope",
+      "group": "services",
+      "label": "Είδος δοκιμής παρείσδυσης (υπολογίζεται από τις υπηρεσίες)",
+      "type": "pair",
+      "computed": true
+    },
+    {
+      "key": "retest_count",
+      "group": "services",
+      "label": "Επανέλεγχοι μετά την έκθεση",
+      "type": "int",
+      "min": 1,
+      "max": 5,
+      "default": "1"
+    },
+    {
+      "key": "retest_days",
+      "group": "services",
+      "label": "Επανέλεγχος εντός (ημέρες από την έκθεση)",
+      "type": "int",
+      "min": 2,
+      "max": 365,
+      "default": "60"
+    },
+    {
+      "key": "meeting_every",
+      "group": "services",
+      "label": "Συνάντηση προόδου ανά (2.3)",
+      "type": "select",
+      "default": "1m",
+      "options": [
+        {
+          "id": "1w",
+          "el": "εβδομάδα",
+          "en": "week"
+        },
+        {
+          "id": "2w",
+          "el": "δεκαπενθήμερο",
+          "en": "two weeks"
+        },
+        {
+          "id": "1m",
+          "el": "μήνα",
+          "en": "month"
+        },
+        {
+          "id": "3m",
+          "el": "τρίμηνο",
+          "en": "three months"
+        }
+      ]
+    },
+    {
+      "key": "consult_hours",
+      "group": "services",
+      "label": "Ώρες συμβουλευτικής συνολικά (2.3· κενό = οι ώρες του Παραρτήματος 4)",
+      "type": "int",
+      "min": 2,
+      "max": 100000,
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "carry_over",
+      "group": "services",
+      "label": "Οι αχρησιμοποίητες ώρες μετά τη λήξη",
+      "type": "select",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "el": "δεν μεταφέρονται",
+          "en": "do not carry over"
+        },
+        {
+          "id": "yes",
+          "el": "μεταφέρονται",
+          "en": "carry over"
+        }
+      ]
+    },
+    {
+      "key": "maint_notice",
+      "group": "terms",
+      "label": "Ειδοποίηση για συντήρηση (εργάσιμες ημέρες πριν, 3.6)",
+      "type": "int",
+      "min": 1,
+      "max": 60,
+      "default": "3",
+      "unit": "bdays"
+    },
+    {
+      "key": "incident_hours",
+      "group": "terms",
+      "label": "Ενημέρωση για περιστατικό ασφάλειας εντός (ώρες, 3.7)",
+      "type": "int",
+      "min": 2,
+      "max": 240,
+      "default": "24"
+    },
+    {
+      "key": "report_days",
+      "group": "terms",
+      "label": "Παράδοση έκθεσης εντός (εργάσιμες ημέρες, 3.10)",
+      "type": "int",
+      "min": 2,
+      "max": 120,
+      "default": "15"
+    },
+    {
+      "key": "approval_days",
+      "group": "terms",
+      "label": "Απάντηση Πελάτη σε αιτήματα εντός (εργάσιμες ημέρες, 4.4)",
+      "type": "int",
+      "min": 2,
+      "max": 60,
+      "default": "5"
+    },
+    {
+      "key": "cure_days",
+      "group": "terms",
+      "label": "Προθεσμία επανόρθωσης πριν από καταγγελία (ημέρες, 6.3)",
+      "type": "int",
+      "min": 2,
+      "max": 180,
+      "default": "30"
+    },
+    {
+      "key": "data_days",
+      "group": "terms",
+      "label": "Διάθεση δεδομένων μετά τη λήξη (ημέρες, 6.5)",
+      "type": "int",
+      "min": 2,
+      "max": 365,
+      "default": "30"
+    },
+    {
+      "key": "conf_years",
+      "group": "terms",
+      "label": "Εμπιστευτικότητα μετά τη λήξη (έτη, 7.4)",
+      "type": "int",
+      "min": 2,
+      "max": 10,
+      "default": "5"
+    },
+    {
+      "key": "fm_days",
+      "group": "terms",
+      "label": "Ανωτέρα βία: καταγγελία μετά από (ημέρες, 11)",
+      "type": "int",
+      "min": 2,
+      "max": 365,
+      "default": "60"
+    },
+    {
+      "key": "courts",
+      "group": "terms",
+      "label": "Δικαστήρια (μία λέξη· ελληνικά σε γενική: «Αθηνών»)",
+      "type": "pair",
+      "oneword": true,
+      "default": {
+        "el": "Αθηνών",
+        "en": "Athens"
+      },
+      "ph": {
+        "el": "[●]",
+        "en": "[●]"
+      }
+    },
+    {
+      "key": "notice_form",
+      "group": "terms",
+      "label": "Η καταγγελία αποστέλλεται και με (12.6)",
+      "type": "select",
+      "default": "both",
+      "options": [
+        {
+          "id": "letter",
+          "el": "συστημένη επιστολή",
+          "en": "registered letter"
+        },
+        {
+          "id": "bailiff",
+          "el": "εξώδικη δήλωση",
+          "en": "extrajudicial notice"
+        },
+        {
+          "id": "both",
+          "el": "συστημένη επιστολή ή εξώδικη δήλωση",
+          "en": "registered letter or extrajudicial notice"
+        }
+      ]
+    },
+    {
+      "key": "sla",
+      "group": "sla",
+      "label": "Μηνιαία διαθεσιμότητα hosting (%, με δεκαδικό: 99,9)",
+      "type": "percent",
+      "default": "99,9"
+    },
+    {
+      "key": "support_hours",
+      "group": "sla",
+      "label": "Ώρες υποστήριξης για τα λοιπά αιτήματα",
+      "type": "pair",
+      "default": {
+        "el": "Δευτέρα–Παρασκευή, 09:00–17:00",
+        "en": "Monday–Friday, 09:00–17:00"
+      }
+    },
+    {
+      "key": "resp_crit_first",
+      "group": "sla",
+      "label": "Κρίσιμη: πρώτη απόκριση (ώρες)",
+      "type": "int",
+      "min": 1,
+      "max": 240,
+      "default": "1",
+      "unit": "hours"
+    },
+    {
+      "key": "resp_crit_fix",
+      "group": "sla",
+      "label": "Κρίσιμη: αποκατάσταση (ώρες)",
+      "type": "int",
+      "min": 1,
+      "max": 240,
+      "default": "4",
+      "unit": "hours"
+    },
+    {
+      "key": "resp_high_first",
+      "group": "sla",
+      "label": "Υψηλή: πρώτη απόκριση (ώρες υποστήριξης)",
+      "type": "int",
+      "min": 1,
+      "max": 240,
+      "default": "4",
+      "unit": "shours"
+    },
+    {
+      "key": "resp_high_fix",
+      "group": "sla",
+      "label": "Υψηλή: αποκατάσταση (εργάσιμες ημέρες)",
+      "type": "int",
+      "min": 1,
+      "max": 60,
+      "default": "1",
+      "unit": "bdays"
+    },
+    {
+      "key": "resp_norm_first",
+      "group": "sla",
+      "label": "Κανονική: πρώτη απόκριση (εργάσιμες ημέρες)",
+      "type": "int",
+      "min": 1,
+      "max": 60,
+      "default": "1",
+      "unit": "bdays"
+    },
+    {
+      "key": "resp_norm_fix",
+      "group": "sla",
+      "label": "Κανονική: αποκατάσταση (εργάσιμες ημέρες)",
+      "type": "int",
+      "min": 1,
+      "max": 60,
+      "default": "3",
+      "unit": "bdays"
+    },
+    {
+      "key": "credit_pct",
+      "group": "sla",
+      "label": "Πίστωση αν πέσει η διαθεσιμότητα (% της μηνιαίας αμοιβής hosting)",
+      "type": "int",
+      "min": 1,
+      "max": 100,
+      "default": "5"
+    },
+    {
+      "key": "credit_days",
+      "group": "sla",
+      "label": "Αίτημα πίστωσης εντός (ημέρες)",
+      "type": "int",
+      "min": 2,
+      "max": 180,
+      "default": "30"
+    },
+    {
+      "key": "data_subjects",
+      "group": "data",
+      "label": "Κατηγορίες υποκειμένων",
+      "type": "pair",
+      "default": {
+        "el": "πελάτες, εργαζόμενοι, χρήστες",
+        "en": "customers, employees, users"
+      }
+    },
+    {
+      "key": "data_types",
+      "group": "data",
+      "label": "Είδη δεδομένων",
+      "type": "pair",
+      "default": {
+        "el": "στοιχεία ταυτότητας και επικοινωνίας, αρχεία καταγραφής",
+        "en": "identity and contact details, log files"
+      }
+    },
+    {
+      "key": "subprocessors",
+      "group": "data",
+      "label": "Εγκεκριμένοι υπεργολάβοι (πάροχος, χώρα)",
+      "type": "pair",
+      "ph": {
+        "el": "[πάροχος data center / cloud, χώρα]",
+        "en": "[data centre / cloud provider, country]"
+      }
+    },
+    {
+      "key": "subproc_days",
+      "group": "data",
+      "label": "Ενημέρωση πριν από νέο υπεργολάβο (ημέρες)",
+      "type": "int",
+      "min": 2,
+      "max": 180,
+      "default": "30"
+    },
+    {
+      "key": "breach_hours",
+      "group": "data",
+      "label": "Γνωστοποίηση παραβίασης εντός (ώρες)",
+      "type": "int",
+      "min": 2,
+      "max": 240,
+      "default": "24"
+    },
+    {
+      "key": "revenue_center",
+      "group": "internal",
+      "label": "Κέντρο εσόδου / έργο",
+      "type": "text",
+      "internal": true
+    },
+    {
+      "key": "contract_owner",
+      "group": "internal",
+      "label": "Υπεύθυνος σύμβασης",
+      "type": "text",
+      "internal": true
+    },
+    {
+      "key": "basis_hosting",
+      "group": "internal",
+      "label": "Τεκμηρίωση τιμής: hosting",
+      "type": "text",
+      "internal": true
+    },
+    {
+      "key": "basis_security",
+      "group": "internal",
+      "label": "Τεκμηρίωση τιμής: αξιολόγηση ασφάλειας",
+      "type": "text",
+      "internal": true
+    },
+    {
+      "key": "basis_consulting",
+      "group": "internal",
+      "label": "Τεκμηρίωση τιμής: συμβουλευτικές",
+      "type": "text",
+      "internal": true
+    }
+  ]
+}

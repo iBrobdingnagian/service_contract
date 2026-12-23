@@ -1,0 +1,25 @@
+# Personal data never lives in the kit: it is in a folder of your own outside it (3_build/paths.js says where).
+# These lines only keep a file dropped here by mistake out of git. The "privacy" test checks the contents.
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+*.doc
+*.docx
+*.pdf
+*.zip
+*.bak*
+*.damaged
+*.new
+*.old
+*.tmp
+*.orig
+.env*
+provider.json
+catalog.json
+template.json
+client.json
+values.json
+leak-words.txt
+contracts/
+_internal/

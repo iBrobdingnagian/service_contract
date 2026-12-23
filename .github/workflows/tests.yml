@@ -1,0 +1,64 @@
+# The whole test suite on Windows, macOS and Linux, on every push and pull request.
+# The suite builds real contracts (Word and PDF), so each runner gets Python 3, LibreOffice and the kit's libraries.
+# No personal data exists on a runner: the comparison of the kit with personal data runs on the owner's computer.
+# Nothing a contributor writes (branch name, title, message) is used in a command here.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  suite:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # skips: the cases this system cannot run (the suite names them); the run fails when the number changes
+          - { os: ubuntu-latest, node: 24, skips: 0 }
+          - { os: ubuntu-latest, node: 20, skips: 0 }      # the oldest Node the kit supports
+          - { os: macos-latest, node: 24, skips: 0 }
+          - { os: windows-latest, node: 24, skips: 5 }     # no file permissions of the 600 / 700 kind on Windows
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: LibreOffice (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer fonts-liberation
+
+      - name: LibreOffice (macOS)
+        if: runner.os == 'macOS'
+        run: brew install --cask libreoffice
+
+      - name: LibreOffice (Windows)
+        if: runner.os == 'Windows'
+        run: choco install libreoffice-fresh -y --no-progress
+
+      - name: Libraries
+        run: npm ci
+
+      - name: Tests
+        run: npm test
+        env:
+          SAK_EXPECT_SKIPS: ${{ matrix.skips }}

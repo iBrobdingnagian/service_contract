@@ -1,0 +1,122 @@
+{
+  "mode": "instalments",
+  "n_inst": "10",
+  "contract_no": "2027-001",
+  "sign_date": "2027-01-05",
+  "start_date": "2027-01-31",
+  "prov_trade": "ACME IT SERVICES L.P.",
+  "prov_reg_name": "ΑΚΜΗ ΠΛΗΡΟΦΟΡΙΚΗ ΕΕ",
+  "prov_address": "Οδός Δοκιμής 1, 10000 Αθήνα",
+  "prov_afm": "123456783",
+  "prov_doy": "Α Δοκιμής",
+  "prov_gemi": "100000001000",
+  "prov_email": "info@provider.example",
+  "prov_rep_name": "Δοκιμαστικός Εκπρόσωπος",
+  "prov_rep_role": {
+    "el": "Διαχειριστής",
+    "en": "Managing Partner"
+  },
+  "prov_contact_name": "Υπεύθυνος Παρόχου",
+  "prov_contact_email": "ops@provider.example",
+  "prov_contact_phone": "+30 210 0000001",
+  "bank": "Δοκιμαστική Τράπεζα",
+  "iban": "GR16 0110 1250 0000 0001 2300 695",
+  "cli_name": "DEMO HOLDINGS S.A.",
+  "cli_address": "Οδός Πελάτη 2, 11111 Αθήνα",
+  "cli_afm": "987654324",
+  "cli_doy": "Β Δοκιμής",
+  "cli_gemi": "200000002000",
+  "cli_email": "info@demo.example",
+  "cli_rep_name": "Πελάτης Εκπρόσωπος",
+  "cli_rep_role": {
+    "el": "Διευθύνων Σύμβουλος",
+    "en": "Chief Executive Officer"
+  },
+  "cli_contact_name": "Υπεύθυνος Πελάτη",
+  "cli_contact_email": "it@demo.example",
+  "cli_contact_phone": "+30 210 0000002",
+  "cli_billing_email": "invoices@demo.example",
+  "cli_emergency_name": "Βάρδια Πελάτη",
+  "cli_emergency_phone": "+30 690 0000003",
+  "hourly_rate": "80",
+  "hosted_systems": {
+    "el": "εταιρικός ιστότοπος και βάση δεδομένων ERP",
+    "en": "corporate website and ERP database"
+  },
+  "res_vcpu": "8",
+  "res_ram": "32",
+  "res_storage": "500",
+  "res_traffic": "2",
+  "data_location": {
+    "el": "κέντρο δεδομένων στη Γερμανία (ΕΕ)",
+    "en": "data centre in Germany (EU)"
+  },
+  "consult_hours": "40",
+  "subprocessors": {
+    "el": "πάροχος cloud με έδρα στη Γερμανία",
+    "en": "cloud provider based in Germany"
+  },
+  "revenue_center": "Υπηρεσίες IT",
+  "contract_owner": "Υπεύθυνος Παρόχου",
+  "basis_hosting": "τιμοκατάλογος 2027",
+  "basis_security": "ώρες × τιμή",
+  "basis_consulting": "40 ώρες × 250 €",
+  "services": [
+    {
+      "name": {
+        "el": "Φιλοξενία εφαρμογών και ERP",
+        "en": "Hosting of applications and ERP"
+      },
+      "cat": "hosting",
+      "unit": "month",
+      "qty": "12",
+      "price": "1250",
+      "list_price": "1250"
+    },
+    {
+      "name": {
+        "el": "Αντίγραφα ασφαλείας εκτός έδρας",
+        "en": "Off-site backups"
+      },
+      "cat": "hosting",
+      "unit": "year",
+      "qty": "1",
+      "price": "5000",
+      "list_price": "5000"
+    },
+    {
+      "name": {
+        "el": "Δοκιμή παρείσδυσης εξωτερική",
+        "en": "External penetration test"
+      },
+      "cat": "security",
+      "pentest": "external",
+      "unit": "once",
+      "qty": "2",
+      "price": "6000",
+      "list_price": "6000"
+    },
+    {
+      "name": {
+        "el": "Αξιολόγηση ευπαθειών",
+        "en": "Vulnerability assessment"
+      },
+      "cat": "security",
+      "unit": "year",
+      "qty": "1",
+      "price": "8000",
+      "list_price": "8500"
+    },
+    {
+      "name": {
+        "el": "Συμβουλευτικές υπηρεσίες",
+        "en": "Consulting services"
+      },
+      "cat": "consulting",
+      "unit": "hour",
+      "qty": "40",
+      "price": "250",
+      "list_price": "250"
+    }
+  ]
+}
